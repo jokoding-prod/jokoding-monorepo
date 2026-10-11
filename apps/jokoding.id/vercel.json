@@ -11,6 +11,10 @@
     {
       "source": "/website-portfolio",
       "destination": "/website-portfolio/index.html"
+    },
+    {
+      "source": "/website-portfolio/design",
+      "destination": "/website-portfolio/design/index.html"
     }
   ]
 }
