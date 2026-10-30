@@ -1,5 +1,5 @@
 // Isi paket disepakati dengan owner, 2026-10-10. Ubah di sini, tabel desktop dan daftar mobile ikut berubah.
-export const WA_PHONE = '6287784724501';
+import { waLink as chatLink } from '@jokoding/config';
 
 export const PACKAGES = [
   {
@@ -44,5 +44,5 @@ export const waLink = ({ paket = '', domain = '', template = '' } = {}) => {
     '',
     'Mohon dikirim form ordernya, terima kasih!',
   ].join('\n');
-  return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`;
+  return chatLink(text);
 };
