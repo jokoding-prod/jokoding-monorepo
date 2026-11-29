@@ -175,7 +175,8 @@ export default function DashboardPage() {
         { id: 'gross', label: isAdmin ? 'Omset kotor' : 'Total harga', value: s.gross, prev: prev.gross, money: true },
         ...(isAdmin
           ? [
-              { id: 'net', label: 'Omset bersih', value: s.net, prev: prev.net, money: true },
+              // All expenses (ops + fee tim) = gross − profit.
+              { id: 'expense', label: 'Pengeluaran', value: s.gross - s.profit, prev: (prev.gross || 0) - (prev.profit || 0), money: true, invert: true },
               { id: 'profit', label: 'Keuntungan', value: s.profit, prev: prev.profit, money: true }
             ]
           : [])
