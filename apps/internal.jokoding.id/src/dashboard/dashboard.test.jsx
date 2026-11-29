@@ -91,14 +91,16 @@ describe('Admin Beranda', () => {
     expect(await screen.findByText(/Hey, Budi/)).toBeInTheDocument()
     expect(await screen.findByTestId('stat-orders')).toHaveTextContent('4')
     expect(screen.getByTestId('stat-gross')).toHaveTextContent('Rp2.000.000')
-    expect(screen.getByTestId('stat-net')).toHaveTextContent('Rp1.500.000')
+    expect(screen.getByTestId('stat-expense')).toHaveTextContent('Rp1.100.000')
     expect(screen.getByTestId('stat-profit')).toHaveTextContent('Rp900.000')
     const badge = (id) => screen.getByTestId(`stat-${id}`).closest('li').querySelector('[data-testid="change-badge"]')
     expect(badge('orders')).toHaveAttribute('data-trend', 'up')
     expect(badge('orders').className).toContain('emerald')
     expect(badge('gross')).toHaveAttribute('data-trend', 'down')
     expect(badge('gross').className).toContain('red')
-    expect(badge('net')).toBeNull() // prev 0 -> no badge
+    // expense 1.1M vs prev 1.5M: a drop, shown green because lower cost is good
+    expect(badge('expense')).toHaveAttribute('data-trend', 'down')
+    expect(badge('expense').className).toContain('emerald')
   })
 
   it('period chips request matching from/to; Semua sends none', async () => {
@@ -197,7 +199,7 @@ describe('Admin Beranda', () => {
 })
 
 describe('Member Beranda', () => {
-  it('shows only 2 cards, no net/profit, no ledger or chart', async () => {
+  it('shows only 2 cards, no expense/profit, no ledger or chart', async () => {
     const f = mockFetch({
       ...me('member'),
       'GET /api/stats': () => json(200, { orders: 2, gross: 700000, prev: { orders: 0, gross: 0 } }),
@@ -207,7 +209,7 @@ describe('Member Beranda', () => {
     expect(await screen.findByTestId('stat-orders')).toHaveTextContent('2')
     expect(screen.getByTestId('stat-gross')).toHaveTextContent('Rp700.000')
     expect(screen.getByText('Total harga')).toBeInTheDocument()
-    expect(screen.queryByTestId('stat-net')).toBeNull()
+    expect(screen.queryByTestId('stat-expense')).toBeNull()
     expect(screen.queryByTestId('stat-profit')).toBeNull()
     expect(screen.queryByText(/Omset bersih|Keuntungan/)).toBeNull()
     expect(screen.queryByRole('button', { name: /Tambah transaksi/ })).toBeNull()

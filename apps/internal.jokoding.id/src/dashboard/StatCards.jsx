@@ -9,17 +9,19 @@ export function change(cur, prev) {
   return ((c - p) / Math.abs(p)) * 100
 }
 
-export function ChangeBadge({ value }) {
+// invert: for costs, a rise is bad (red) and a drop is good (green).
+export function ChangeBadge({ value, invert = false }) {
   if (value === null || !Number.isFinite(value)) return null
   const up = value >= 0
   const Icon = up ? ArrowUpRight : ArrowDownRight
+  const good = up !== invert
   const text = `${up ? '+' : '−'}${Math.abs(value).toLocaleString('id-ID', { maximumFractionDigits: 1 })}%`
   return (
     <span
       data-testid="change-badge"
       data-trend={up ? 'up' : 'down'}
       className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold ${
-        up ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'
+        good ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'
       }`}
       title="Dibanding periode sebelumnya"
     >
@@ -44,7 +46,7 @@ export default function StatCards({ items }) {
               {it.money ? formatRupiah(v) : v.toLocaleString('id-ID')}
             </p>
             <div className="mt-1.5 h-5">
-              <ChangeBadge value={change(v, it.prev)} />
+              <ChangeBadge value={change(v, it.prev)} invert={it.invert} />
             </div>
           </li>
         )
