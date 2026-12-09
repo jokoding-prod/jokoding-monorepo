@@ -20,8 +20,6 @@ function parseDate(value) {
 
 const longDate = (date) =>
   date ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(date) : '-'
-const monthYear = (date) =>
-  date ? new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }).format(date) : '-'
 const text = (value, fallback = '-') => String(value ?? '').trim() || fallback
 
 function FallbackImage({ src, alt, fallback = null }) {
@@ -173,7 +171,7 @@ export default function InvoiceSheet({ number, data }) {
             <li>
               A down payment of <strong>{`${totals.depositPercent}%`}</strong> of the total project cost, which is{' '}
               <strong>{fmt(totals.deposit)}</strong>, is due before{' '}
-              <strong>{monthYear(dueDate).toUpperCase()}</strong>. This payment will be considered as confirmation of
+              <strong>{longDate(dueDate).toUpperCase()}</strong>. This payment will be considered as confirmation of
               the project and will initiate the work.
             </li>
             <li>
