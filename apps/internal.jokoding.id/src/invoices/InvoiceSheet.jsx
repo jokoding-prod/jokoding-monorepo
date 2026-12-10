@@ -74,6 +74,7 @@ export default function InvoiceSheet({ number, data }) {
   const hasDiscount = totals.discount > 0
   const percentLabel =
     data.discountType === 'percent' ? ` (${Math.min(100, Number(data.discountValue) || 0)}%)` : ''
+  const issueDate = parseDate(data.date)
   const dueDate = parseDate(data.dueDate)
   const clientPhone = String(data.clientPhone ?? '').trim()
   const notes = String(data.notes ?? '').trim()
@@ -105,7 +106,7 @@ export default function InvoiceSheet({ number, data }) {
           <dl>
             <div>
               <dt>Date</dt>
-              <dd>{longDate(parseDate(data.date))}</dd>
+              <dd>{longDate(issueDate)}</dd>
             </div>
             <div>
               <dt>Number</dt>
@@ -171,7 +172,7 @@ export default function InvoiceSheet({ number, data }) {
             <li>
               A down payment of <strong>{`${totals.depositPercent}%`}</strong> of the total project cost, which is{' '}
               <strong>{fmt(totals.deposit)}</strong>, is due before{' '}
-              <strong>{longDate(dueDate).toUpperCase()}</strong>. This payment will be considered as confirmation of
+              <strong>{longDate(issueDate).toUpperCase()}</strong>. This payment will be considered as confirmation of
               the project and will initiate the work.
             </li>
             <li>

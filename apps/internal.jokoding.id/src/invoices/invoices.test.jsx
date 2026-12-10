@@ -72,8 +72,9 @@ describe('InvoiceSheet', () => {
     expect(sheet.getByText('INV-004/JKD/XI/2026')).toBeInTheDocument()
     expect(sheet.getAllByText('Rp350.000').length).toBe(3)
     expect(sheet.getAllByText('Rp175.000').length).toBe(2)
-    // DP deadline and final payment deadline both show the full date
-    expect(sheet.getAllByText('30 NOVEMBER 2026')).toHaveLength(2)
+    // DP is due by the invoice date; the remaining payment by the due date
+    expect(sheet.getByText('16 NOVEMBER 2026')).toBeInTheDocument()
+    expect(sheet.getByText('30 NOVEMBER 2026')).toBeInTheDocument()
     expect(sheet.getByText('BSI')).toBeInTheDocument()
     expect(sheet.getByText('Notes')).toBeInTheDocument()
     expect(sheet.queryByText('Subtotal')).not.toBeInTheDocument()
