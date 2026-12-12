@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { Layout, Smartphone, Cpu, Server, Code, Database, ShieldCheck, Wifi } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Layout, Smartphone, Cpu, Server, Code, Wifi, ArrowRight } from 'lucide-react';
 
 // --- Spotlight Card (Versi Light Mode) ---
 const SpotlightCard = ({ children, className = "" }) => {
@@ -43,31 +44,37 @@ const Services = () => {
     { 
       icon: <Layout className="w-8 h-8" />, 
       title: 'Web Development', 
+      path: '/website',
       desc: 'Pembuatan Website Company Profile, CRUD, hingga website kompleks dengan berbagai tech stack' 
     },
     { 
       icon: <Smartphone className="w-8 h-8" />, 
       title: 'Mobile Apps', 
+      path: '/mobile-app',
       desc: 'Pengembangan aplikasi Android & iOS native atau hybrid menggunakan Flutter/React Native.' 
     },
     { 
       icon: <Cpu className="w-8 h-8" />, 
       title: 'Internet of Things', 
+      path: '/iot',
       desc: 'Integrasi hardware ESP32, Arduino, sensor monitoring, dan kontrol aktuator jarak jauh via MQTT.' 
     },
     { 
       icon: <Code className="w-8 h-8" />, 
       title: 'AI & Deep Learning', 
+      path: '/machine-learning',
       desc: 'Joki computer vision (deteksi objek YOLO, OpenCV, face recognition, klasifikasi citra CNN), chatbot LLM, dan prediksi dengan ML.' 
     },
     { 
       icon: <Server className="w-8 h-8" />, 
       title: 'Backend & API', 
+      path: '/jasa-programmer',
       desc: 'Perancangan RESTful API yang aman dan scalable menggunakan Node.js, Go, atau Python FastAPI.' 
     },
     { 
       icon: <Wifi className="w-8 h-8" />, 
       title: 'Network & Server', 
+      path: '/jaringan-server',
       desc: 'Konfigurasi VPS (Ubuntu), setup Docker container, dan juga routing GNS & Cisco Packet Tracer.' 
     },
   ];
@@ -92,8 +99,9 @@ const Services = () => {
 
         {/* Grid System */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {servicesList.map((item, i) => (
-            <SpotlightCard key={i} className="h-full group hover:-translate-y-1 transition-transform duration-300">
+          {servicesList.map((item) => (
+            <Link key={item.path} to={item.path} className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-2xl">
+            <SpotlightCard className="h-full group hover:-translate-y-1 transition-transform duration-300">
               <div className="p-8 flex flex-col h-full">
                 
                 {/* Icon Wrapper Light Mode */}
@@ -111,10 +119,14 @@ const Services = () => {
                   {item.desc}
                 </p>
 
-                {/* Garis hiasan kecil di bawah */}
-                <div className="w-12 h-1 bg-gray-200 mt-6 rounded-full group-hover:bg-emerald-500 transition-colors"></div>
+                {/* Ajakan ke halaman detail layanan */}
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-600">
+                  Lihat detail layanan
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </span>
               </div>
             </SpotlightCard>
+            </Link>
           ))}
         </div>
 

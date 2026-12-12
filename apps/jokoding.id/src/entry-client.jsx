@@ -13,7 +13,7 @@ const app = (
   </React.StrictMode>
 )
 
-// Halaman blog sudah berisi HTML hasil prerender: hydrate. Home masih kosong: render biasa.
+// Halaman hasil prerender (beranda, landing, blog, 404) sudah berisi HTML: hydrate. Saat dev #root kosong: render biasa.
 if (root.hasChildNodes()) {
   ReactDOM.hydrateRoot(root, app)
 } else {

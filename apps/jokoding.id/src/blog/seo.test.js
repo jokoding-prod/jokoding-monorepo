@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blogIndexMeta, postMeta, renderHead } from './seo';
+import { blogIndexMeta, notFoundMeta, postMeta, renderHead } from './seo';
 
 const post = (overrides = {}) => ({
   slug: 'hermes-agent',
@@ -89,5 +89,14 @@ describe('renderHead', () => {
     const jsonLdBody = head.split('<script type="application/ld+json">')[1].split('</script>')[0];
     expect(jsonLdBody).toContain('\\u003c/script>');
     expect(JSON.parse(jsonLdBody).description).toBe('A "b" <c> & </script>');
+  });
+
+  it('halaman 404 noindex tanpa canonical dan og:url', () => {
+    const head = renderHead(notFoundMeta());
+    expect(head).toContain('<title>Halaman tidak ditemukan | Jokoding</title>');
+    expect(head).toContain('<meta name="robots" content="noindex, follow" />');
+    expect(head).not.toContain('rel="canonical"');
+    expect(head).not.toContain('og:url');
+    expect(head).not.toContain('application/ld+json');
   });
 });

@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://jokoding.id';
-export const HOME_TITLE = 'Jokoding - Jasa Joki IT & Aplikasi Profesional Semarang';
+export const HOME_TITLE = 'Jokoding - Joki Website, Aplikasi & Joki IT Semarang';
 export const BLOG_TITLE = 'Blog | Jokoding';
 export const BLOG_DESCRIPTION = 'Video dan tulisan Jokoding seputar AI, web, IoT, dan dunia coding.';
 
@@ -77,9 +77,10 @@ export const renderHead = (meta) =>
   [
     `<title>${escapeHtml(meta.title)}</title>`,
     metaTag('name', 'description', meta.description),
-    `<link rel="canonical" href="${escapeHtml(meta.canonical)}" />`,
+    ...(meta.robots ? [metaTag('name', 'robots', meta.robots)] : []),
+    ...(meta.canonical ? [`<link rel="canonical" href="${escapeHtml(meta.canonical)}" />`] : []),
     metaTag('property', 'og:type', meta.type),
-    metaTag('property', 'og:url', meta.canonical),
+    ...(meta.canonical ? [metaTag('property', 'og:url', meta.canonical)] : []),
     metaTag('property', 'og:title', meta.title),
     metaTag('property', 'og:description', meta.description),
     metaTag('property', 'og:image', meta.image),
@@ -89,5 +90,18 @@ export const renderHead = (meta) =>
     metaTag('name', 'twitter:title', meta.title),
     metaTag('name', 'twitter:description', meta.description),
     metaTag('name', 'twitter:image', meta.image),
-    `<script type="application/ld+json">${JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')}</script>`,
+    ...(meta.jsonLd
+      ? [`<script type="application/ld+json">${JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')}</script>`]
+      : []),
   ].join('\n    ');
+
+export const NOT_FOUND_TITLE = 'Halaman tidak ditemukan | Jokoding';
+
+// Halaman 404: tidak diindeks dan tanpa canonical, supaya alamat salah tidak masuk Google.
+export const notFoundMeta = () => ({
+  title: NOT_FOUND_TITLE,
+  description: 'Halaman yang kamu cari tidak ada. Lihat layanan Jokoding atau hubungi kami lewat WhatsApp.',
+  robots: 'noindex, follow',
+  image: DEFAULT_IMAGE,
+  type: 'website',
+});
