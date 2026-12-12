@@ -3,7 +3,8 @@ import { ArrowLeft } from 'lucide-react';
 import VideoEmbed from '../blog/VideoEmbed';
 import { formatDate } from '../blog/formatDate';
 import { getPost } from '../blog/posts';
-import { postTitle } from '../blog/seo';
+import { NOT_FOUND_TITLE, postTitle } from '../blog/seo';
+import NotFound from './NotFound';
 import { useOrderForm } from '../order/OrderFormProvider';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 
@@ -20,21 +21,10 @@ const BlogPost = () => {
   const { slug } = useParams();
   const post = getPost(slug);
   const { open: openOrderForm } = useOrderForm();
-  useDocumentTitle(post ? postTitle(post) : 'Tulisan tidak ditemukan | Blog Jokoding');
+  useDocumentTitle(post ? postTitle(post) : NOT_FOUND_TITLE);
 
-  if (!post) {
-    return (
-      <main className="min-h-screen bg-[#f7f7f2] pt-32 pb-24">
-        <div className="container mx-auto max-w-3xl px-4">
-          <h1 className="text-3xl font-bold text-gray-900">Tulisan tidak ditemukan</h1>
-          <p className="mt-4 text-gray-600">Mungkin tulisannya sudah dipindah atau alamatnya salah ketik.</p>
-          <div className="mt-8">
-            <BackLink />
-          </div>
-        </div>
-      </main>
-    );
-  }
+  // Slug yang tidak ada dilayani dist/404.html, jadi tampilannya harus sama dengan halaman 404 agar hidrasi cocok.
+  if (!post) return <NotFound />;
 
   return (
     <main className="min-h-screen bg-[#f7f7f2] pt-32 pb-24">
