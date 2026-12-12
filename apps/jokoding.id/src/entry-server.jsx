@@ -5,7 +5,7 @@ import { StaticRouter } from 'react-router-dom'
 import App from './App'
 
 export { getPosts } from './blog/posts'
-export { blogIndexMeta, postMeta, renderHead } from './blog/seo'
+export { blogIndexMeta, notFoundMeta, postMeta, renderHead } from './blog/seo'
 export { LANDINGS, landingMeta } from './landing/landings'
 export { buildSitemap } from './blog/sitemap'
 

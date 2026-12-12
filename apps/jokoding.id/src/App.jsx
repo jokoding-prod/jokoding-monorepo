@@ -9,6 +9,7 @@ import Home from './pages/Home';
 import BlogIndex from './pages/BlogIndex';
 import BlogPost from './pages/BlogPost';
 import ServiceLanding from './pages/ServiceLanding';
+import NotFound from './pages/NotFound';
 import { LANDINGS } from './landing/landings';
 import { OrderFormProvider } from './order/OrderFormProvider';
 import MetaPixelTracker from './lib/MetaPixelTracker';
@@ -34,6 +35,7 @@ function App() {
         ))}
         <Route path="/blog" element={<BlogIndex />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
       <Analytics />
