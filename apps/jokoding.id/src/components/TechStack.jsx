@@ -1,4 +1,7 @@
-import Marquee from "react-fast-marquee";
+import MarqueeModule from "react-fast-marquee";
+
+// Saat prerender (Node), paket CommonJS ini datang sebagai { default: Marquee }; di browser langsung komponennya.
+const Marquee = MarqueeModule.default ?? MarqueeModule;
 
 export default function TechStack() {
   const baseUrl = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/";
