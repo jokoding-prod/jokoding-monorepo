@@ -56,7 +56,8 @@ const JokiAdLanding = () => {
     <main className="bg-[#f7f7f2] pb-24 md:pb-0">
       {/* HERO */}
       <section id="lp-hero" className="bg-gray-900 px-4 pt-10 pb-16 text-center md:pt-16 md:pb-24">
-        <p className="text-xl font-bold text-white">jo<span className="text-emerald-500">koding</span></p>
+        {/* Logo asli, diputihkan di latar gelap seperti Navbar saat scroll. */}
+        <img src="/logo-jokoding-only.png" alt="Jokoding" width="859" height="274" fetchpriority="high" className="mx-auto h-9 w-auto brightness-0 invert" />
         <h1 className="mx-auto mt-10 max-w-3xl text-4xl font-bold leading-tight text-white md:text-6xl">
           Tugas coding numpuk? <span className="text-emerald-500">Serahin ke kami.</span>
         </h1>
