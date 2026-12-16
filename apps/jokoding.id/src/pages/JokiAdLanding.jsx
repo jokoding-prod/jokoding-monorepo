@@ -3,7 +3,7 @@
 // Lead ke Meta Pixel dikirim otomatis oleh MetaPixelTracker (sumber = id section tombolnya).
 import { useId, useState } from 'react';
 import { waLink } from '@jokoding/config';
-import { MessageCircle, Star, ChevronDown, CheckCircle } from 'lucide-react';
+import { MessageCircle, Star, ChevronDown, CheckCircle, ArrowRight } from 'lucide-react';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { JOKI_AD } from '../landing/jokiAd';
 
@@ -53,22 +53,112 @@ const JokiAdLanding = () => {
   const msg = JOKI_AD.waMessage;
 
   return (
-    <main className="bg-[#f7f7f2] pb-24 md:pb-0">
+    <main className="bg-[#f7f7f2]">
       {/* HERO */}
-      <section id="lp-hero" className="bg-gray-900 px-4 pt-10 pb-16 text-center md:pt-16 md:pb-24">
-        <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-bold leading-tight text-white md:text-6xl">
-          Tugas coding numpuk? Serahin ke{' '}
-          {/* Logo versi latar gelap: "joko" putih, "ding" tetap hijau logo. alt dibaca sebagai bagian judul. */}
-          <span className="whitespace-nowrap">
-            <img src="/logo-jokoding-dark.png" alt="Jokoding" width="859" height="274" fetchpriority="high" className="inline-block h-[1.1em] w-auto align-[-0.2em]" />
-            {' '}aja!
-          </span>
-        </h1>
-        <p className="mx-auto mt-5 max-w-xl text-lg text-gray-400">
-          Website, aplikasi, IoT, machine learning, sampai skripsi. Konsultasi gratis, harga ramah mahasiswa, dibantu sampai program jalan.
-        </p>
-        <WaButton text={msg} label="Konsultasi Gratis via WA" className="mt-8" glow />
-        <p className="mt-3 text-sm text-gray-400">Balas cepat · Tanpa biaya konsultasi</p>
+      <section
+        id="lp-hero"
+        className="relative overflow-hidden bg-gray-900 px-4 pt-10 pb-14 md:pt-20 md:pb-24"
+      >
+        {/* Latar grid halus + pendar emerald di belakang hero supaya terasa seperti studio coding, bukan blok polos */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(16,185,129,0.10),transparent_50%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]"
+        />
+
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="text-center lg:col-span-7 lg:text-left">
+            <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl">
+              Tugas coding numpuk? Serahin ke{' '}
+              {/* Logo versi latar gelap: "joko" putih, "ding" tetap hijau logo. alt dibaca sebagai bagian judul. */}
+              <span className="whitespace-nowrap">
+                <img
+                  src="/logo-jokoding-dark.png"
+                  alt="Jokoding"
+                  width="859"
+                  height="274"
+                  fetchpriority="high"
+                  className="inline-block h-[1.1em] w-auto align-[-0.2em]"
+                />
+                {' '}aja!
+              </span>
+            </h1>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg lg:mx-0">
+              Website, aplikasi, IoT, machine learning, sampai skripsi. Konsultasi gratis, harga ramah mahasiswa, dibantu sampai program jalan.
+            </p>
+
+            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <WaButton text={msg} label="Konsultasi Gratis via WA" className="w-full sm:w-auto" glow />
+              <a
+                href="#lp-cara-order"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-gray-700 bg-gray-800/70 px-6 py-4 text-sm font-semibold text-gray-200 transition-colors hover:border-gray-500 hover:text-white sm:w-auto"
+              >
+                Lihat cara order
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+
+            <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-gray-300 lg:justify-start">
+              {['DP 50% di awal', 'Source code + penjelasan', 'Privasi aman'].map((item) => (
+                <li key={item} className="flex items-center gap-1.5">
+                  <CheckCircle size={15} className="shrink-0 text-emerald-400" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Kartu pratinjau chat WhatsApp: memberi gambaran langsung alur konsultasi sebelum klik CTA */}
+          <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+            <div className="rounded-3xl border border-gray-700/80 bg-gray-800/80 p-5 shadow-2xl backdrop-blur-sm">
+              <div className="flex items-center justify-between border-b border-gray-700/80 pb-3.5">
+                <div className="flex items-center gap-3">
+                  <img
+                    src="/icon-192.png"
+                    alt=""
+                    width="40"
+                    height="40"
+                    className="h-10 w-10 rounded-full border border-gray-700 bg-gray-900 object-cover"
+                  />
+                  <div className="text-left">
+                    <p className="text-sm font-bold text-white">Jokoding</p>
+                    <p className="flex items-center gap-1.5 text-xs text-emerald-400">
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                      Konsultasi tugas &amp; cek harga
+                    </p>
+                  </div>
+                </div>
+                <span className="rounded-full bg-gray-900/90 px-2.5 py-1 text-xs font-medium text-gray-300">
+                  Gratis
+                </span>
+              </div>
+
+              <div className="mt-4 space-y-3 text-left text-sm">
+                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-emerald-600/25 px-4 py-2.5 text-gray-100 ring-1 ring-emerald-500/30">
+                  Halo kak, tugas web Laravel deadline besok malam bisa dibantu?
+                </div>
+                <div className="mr-auto max-w-[88%] rounded-2xl rounded-tl-sm bg-gray-900/90 px-4 py-2.5 text-gray-200 ring-1 ring-gray-700/80">
+                  Bisa! Kirim aja detail tugas &amp; deadline-nya, nanti langsung kami kirim estimasi harga.
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between border-t border-gray-700/80 pt-3.5 text-xs text-gray-300">
+                <span>Balas cepat · Tanpa wajib order</span>
+                <a
+                  href={waLink(msg)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-emerald-400 hover:text-emerald-300"
+                >
+                  Chat sekarang →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* LAYANAN */}
@@ -130,7 +220,7 @@ const JokiAdLanding = () => {
       </section>
 
       {/* CTA AKHIR */}
-      <section id="lp-cta" className="bg-gray-900 px-4 py-16 text-center">
+      <section id="lp-cta" className="bg-gray-900 px-4 pt-16 pb-32 text-center">
         <h2 className="text-3xl font-bold text-white">Jangan tunggu deadline makin mepet</h2>
         <ul className="mx-auto mt-6 max-w-md space-y-2 text-left text-gray-300">
           {['Konsultasi & cek harga gratis', 'Bayar DP 50%, sisanya setelah beres', 'Source code + penjelasan'].map((x) => (
@@ -141,9 +231,15 @@ const JokiAdLanding = () => {
         <p className="mt-10 text-xs text-gray-400">© {new Date().getFullYear()} Jokoding · Semarang</p>
       </section>
 
-      {/* Tombol WA menempel di bawah layar HP */}
-      <div id="lp-sticky" className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-800 bg-gray-900/95 p-3 backdrop-blur md:hidden">
-        <WaButton text={msg} label="Chat WA Sekarang" className="w-full py-3" />
+      {/* Tombol WA menempel di bawah layar (HP & desktop) */}
+      <div id="lp-sticky" className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-800 bg-gray-900/95 px-4 py-3 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
+          <div className="hidden text-left md:block">
+            <p className="text-sm font-semibold text-white">Butuh bantuan tugas coding?</p>
+            <p className="text-xs text-gray-400">Konsultasi &amp; cek harga gratis via WhatsApp</p>
+          </div>
+          <WaButton text={msg} label="Chat WA Sekarang" className="w-full py-3 md:w-auto md:px-6" />
+        </div>
       </div>
     </main>
   );
