@@ -1,11 +1,6 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Poppins dimuat di index.html; dipasang sebagai font utama supaya teks senada dengan logo. */
-@theme {
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-}
-
 html, body {
   overscroll-behavior: none;
 }
