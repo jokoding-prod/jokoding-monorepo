@@ -1,18 +1,19 @@
 // Landing page iklan (Click-to-WhatsApp) untuk /joki.
 // Halaman fokus: tanpa Navbar/Footer, setiap CTA membuka chat WhatsApp dengan pesan terisi.
 // Lead ke Meta Pixel dikirim otomatis oleh MetaPixelTracker (sumber = id section tombolnya).
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { waLink } from '@jokoding/config';
-import { MessageCircle, Clock, ShieldCheck, Wrench, GraduationCap, Star, ChevronDown, CheckCircle } from 'lucide-react';
+import { MessageCircle, Star, ChevronDown, CheckCircle } from 'lucide-react';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { JOKI_AD } from '../landing/jokiAd';
 
-const WaButton = ({ text, label = 'Chat WhatsApp Sekarang', className = '' }) => (
+// Glow hanya untuk CTA utama di hero (glow), tombol lain polos supaya hero tetap jadi fokus.
+const WaButton = ({ text, label = 'Chat WhatsApp Sekarang', className = '', glow = false }) => (
   <a
     href={waLink(text)}
     target="_blank"
     rel="noopener noreferrer"
-    className={`inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-7 py-4 text-base font-bold text-gray-900 shadow-[0_0_24px_rgba(16,185,129,0.45)] transition-all hover:-translate-y-0.5 hover:bg-emerald-400 ${className}`}
+    className={`inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-7 py-4 text-base font-bold text-gray-900 ${glow ? 'shadow-[0_0_24px_rgba(16,185,129,0.45)]' : ''} transition-all hover:-translate-y-0.5 hover:bg-emerald-400 ${className}`}
   >
     <MessageCircle size={20} />
     {label}
@@ -20,10 +21,10 @@ const WaButton = ({ text, label = 'Chat WhatsApp Sekarang', className = '' }) =>
 );
 
 const BENEFITS = [
-  { icon: Clock, title: 'Deadline mepet? Gas', desc: 'Tugas kecil bisa selesai di hari yang sama. Timeline jelas sejak awal.' },
-  { icon: ShieldCheck, title: 'Privasi aman', desc: 'Identitas dan file tugasmu tidak kami sebar ke siapa pun.' },
-  { icon: Wrench, title: 'Support sampai jalan', desc: 'Dibantu install dan revisi sampai program jalan di laptopmu.' },
-  { icon: GraduationCap, title: 'Siap ditanya dosen', desc: 'Dapat source code, dokumentasi, dan sesi penjelasan.' },
+  { title: 'Deadline mepet? Gas', desc: 'Tugas kecil bisa selesai di hari yang sama. Timeline jelas sejak awal.' },
+  { title: 'Privasi aman', desc: 'Identitas dan file tugasmu tidak kami sebar ke siapa pun.' },
+  { title: 'Support sampai jalan', desc: 'Dibantu install dan revisi sampai program jalan di laptopmu.' },
+  { title: 'Siap ditanya dosen', desc: 'Dapat source code, dokumentasi, dan sesi penjelasan.' },
 ];
 
 const STEPS = [
@@ -35,13 +36,14 @@ const STEPS = [
 
 const Faq = ({ q, a }) => {
   const [open, setOpen] = useState(false);
+  const id = useId();
   return (
     <div className="rounded-2xl border border-gray-200 bg-white">
-      <button onClick={() => setOpen(!open)} className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left font-semibold text-gray-900">
+      <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={id} className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left font-semibold text-gray-900">
         {q}
-        <ChevronDown size={18} className={`shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={18} aria-hidden="true" className={`shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
-      {open && <p className="px-5 pb-5 text-gray-600">{a}</p>}
+      <p id={id} hidden={!open} className="px-5 pb-5 text-gray-600">{a}</p>
     </div>
   );
 };
@@ -55,17 +57,14 @@ const JokiAdLanding = () => {
       {/* HERO */}
       <section id="lp-hero" className="bg-gray-900 px-4 pt-10 pb-16 text-center md:pt-16 md:pb-24">
         <p className="text-xl font-bold text-white">jo<span className="text-emerald-500">koding</span></p>
-        <p className="mx-auto mt-8 inline-block rounded-full border border-emerald-500/40 bg-emerald-500/10 px-4 py-1 text-sm font-semibold text-emerald-400">
-          Joki tugas IT & coding mahasiswa
-        </p>
-        <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-bold leading-tight text-white md:text-6xl">
+        <h1 className="mx-auto mt-10 max-w-3xl text-4xl font-bold leading-tight text-white md:text-6xl">
           Tugas coding numpuk? <span className="text-emerald-500">Serahin ke kami.</span>
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-lg text-gray-400">
           Website, aplikasi, IoT, machine learning, sampai skripsi. Konsultasi gratis, harga ramah mahasiswa, dibantu sampai program jalan.
         </p>
-        <WaButton text={msg} label="Konsultasi Gratis via WA" className="mt-8" />
-        <p className="mt-3 text-sm text-gray-500">Balas cepat · Tanpa biaya konsultasi</p>
+        <WaButton text={msg} label="Konsultasi Gratis via WA" className="mt-8" glow />
+        <p className="mt-3 text-sm text-gray-400">Balas cepat · Tanpa biaya konsultasi</p>
         <div className="mx-auto mt-12 grid max-w-lg grid-cols-3 gap-4 text-white">
           {[['42+', 'Project selesai'], ['100%', 'Klien puas'], ['24/7', 'Support']].map(([n, l]) => (
             <div key={l}>
@@ -91,10 +90,9 @@ const JokiAdLanding = () => {
       <section id="lp-kenapa" className="container mx-auto max-w-5xl px-4 pb-16">
         <h2 className="text-center text-3xl font-bold text-gray-900">Kenapa Jokoding?</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {BENEFITS.map(({ icon: Icon, title, desc }) => (
+          {BENEFITS.map(({ title, desc }) => (
             <div key={title} className="rounded-2xl border border-gray-200 bg-white p-6">
-              <Icon className="text-emerald-600" size={28} />
-              <h3 className="mt-3 text-lg font-bold text-gray-900">{title}</h3>
+              <h3 className="text-lg font-bold text-gray-900">{title}</h3>
               <p className="mt-1 text-gray-600">{desc}</p>
             </div>
           ))}
@@ -109,7 +107,7 @@ const JokiAdLanding = () => {
             <figure key={t.name} className="rounded-2xl border border-gray-800 bg-gray-800/50 p-6">
               <div className="flex gap-1 text-yellow-400">{[...Array(5)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}</div>
               <blockquote className="mt-3 text-gray-300">“{t.text}”</blockquote>
-              <figcaption className="mt-4 text-sm"><span className="font-semibold text-white">{t.name}</span> <span className="text-gray-500">· {t.role}</span></figcaption>
+              <figcaption className="mt-4 text-sm"><span className="font-semibold text-white">{t.name}</span> <span className="text-gray-400">· {t.role}</span></figcaption>
             </figure>
           ))}
         </div>
@@ -144,7 +142,7 @@ const JokiAdLanding = () => {
           ))}
         </ul>
         <WaButton text={msg} className="mt-8" />
-        <p className="mt-10 text-xs text-gray-600">© {new Date().getFullYear()} Jokoding · Semarang</p>
+        <p className="mt-10 text-xs text-gray-400">© {new Date().getFullYear()} Jokoding · Semarang</p>
       </section>
 
       {/* Tombol WA menempel di bawah layar HP */}
