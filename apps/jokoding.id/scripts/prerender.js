@@ -9,7 +9,7 @@ import { injectPage } from './lib/injectPage.js';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 
-const { render, getPosts, LANDINGS, landingMeta, blogIndexMeta, postMeta, notFoundMeta, renderHead, buildSitemap } = await import(
+const { render, getPosts, LANDINGS, JOKI_AD, jokiAdMeta, landingMeta, blogIndexMeta, postMeta, notFoundMeta, renderHead, buildSitemap } = await import(
   pathToFileURL(join(root, 'dist-server/entry-server.js')).href
 );
 
@@ -37,6 +37,7 @@ for (const post of posts) {
 for (const landing of LANDINGS) {
   await writePage(landing.path, landingMeta(landing));
 }
+await writePage(JOKI_AD.path, jokiAdMeta());
 await writePage('/blog', blogIndexMeta());
 for (const post of posts) {
   await writePage(`/blog/${post.slug}`, postMeta(post));
