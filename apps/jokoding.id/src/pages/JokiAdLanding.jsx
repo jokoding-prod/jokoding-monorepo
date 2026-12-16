@@ -65,14 +65,6 @@ const JokiAdLanding = () => {
         </p>
         <WaButton text={msg} label="Konsultasi Gratis via WA" className="mt-8" glow />
         <p className="mt-3 text-sm text-gray-400">Balas cepat · Tanpa biaya konsultasi</p>
-        <div className="mx-auto mt-12 grid max-w-lg grid-cols-3 gap-4 text-white">
-          {[['42+', 'Project selesai'], ['100%', 'Klien puas'], ['24/7', 'Support']].map(([n, l]) => (
-            <div key={l}>
-              <p className="text-3xl font-bold text-emerald-500">{n}</p>
-              <p className="text-xs uppercase tracking-wide text-gray-400">{l}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* LAYANAN */}
