@@ -56,10 +56,13 @@ const JokiAdLanding = () => {
     <main className="bg-[#f7f7f2] pb-24 md:pb-0">
       {/* HERO */}
       <section id="lp-hero" className="bg-gray-900 px-4 pt-10 pb-16 text-center md:pt-16 md:pb-24">
-        {/* Logo asli, diputihkan di latar gelap seperti Navbar saat scroll. */}
-        <img src="/logo-jokoding-only.png" alt="Jokoding" width="859" height="274" fetchpriority="high" className="mx-auto h-9 w-auto brightness-0 invert" />
-        <h1 className="mx-auto mt-10 max-w-3xl text-4xl font-bold leading-tight text-white md:text-6xl">
-          Tugas coding numpuk? <span className="text-emerald-500">Serahin ke kami.</span>
+        <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-bold leading-tight text-white md:text-6xl">
+          Tugas coding numpuk? Serahin ke{' '}
+          {/* Logo versi latar gelap: "joko" putih, "ding" tetap hijau logo. alt dibaca sebagai bagian judul. */}
+          <span className="whitespace-nowrap">
+            <img src="/logo-jokoding-dark.png" alt="Jokoding" width="859" height="274" fetchpriority="high" className="inline-block h-[1.1em] w-auto align-[-0.2em]" />
+            {' '}aja!
+          </span>
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-lg text-gray-400">
           Website, aplikasi, IoT, machine learning, sampai skripsi. Konsultasi gratis, harga ramah mahasiswa, dibantu sampai program jalan.
