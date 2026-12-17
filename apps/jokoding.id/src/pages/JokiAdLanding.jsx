@@ -3,7 +3,7 @@
 // Lead ke Meta Pixel dikirim otomatis oleh MetaPixelTracker (sumber = id section tombolnya).
 import { useId, useState } from 'react';
 import { waLink } from '@jokoding/config';
-import { MessageCircle, Star, ChevronDown, CheckCircle, ArrowRight } from 'lucide-react';
+import { MessageCircle, Star, ChevronDown, CheckCircle } from 'lucide-react';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { JOKI_AD } from '../landing/jokiAd';
 
@@ -59,16 +59,6 @@ const JokiAdLanding = () => {
         id="lp-hero"
         className="relative overflow-hidden bg-gray-900 px-4 pt-10 pb-14 md:pt-20 md:pb-24"
       >
-        {/* Latar grid halus + pendar emerald di belakang hero supaya terasa seperti studio coding, bukan blok polos */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(16,185,129,0.10),transparent_50%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]"
-        />
-
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="text-center lg:col-span-7 lg:text-left">
             <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl">
@@ -97,7 +87,6 @@ const JokiAdLanding = () => {
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-gray-700 bg-gray-800/70 px-6 py-4 text-sm font-semibold text-gray-200 transition-colors hover:border-gray-500 hover:text-white sm:w-auto"
               >
                 Lihat cara order
-                <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
 
@@ -126,13 +115,13 @@ const JokiAdLanding = () => {
                   <div className="text-left">
                     <p className="text-sm font-bold text-white">Jokoding</p>
                     <p className="flex items-center gap-1.5 text-xs text-emerald-400">
-                      <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
-                      Konsultasi tugas &amp; cek harga
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
+                      Konsultasi &amp; cek harga
                     </p>
                   </div>
                 </div>
-                <span className="rounded-full bg-gray-900/90 px-2.5 py-1 text-xs font-medium text-gray-300">
-                  Gratis
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-gray-900/90 px-2.5 py-1 text-xs font-medium text-gray-300">
+                  Contoh chat
                 </span>
               </div>
 
@@ -146,14 +135,14 @@ const JokiAdLanding = () => {
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-gray-700/80 pt-3.5 text-xs text-gray-300">
-                <span>Balas cepat · Tanpa wajib order</span>
+                <span>Konsultasi gratis, tanpa wajib order</span>
                 <a
                   href={waLink(msg)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-emerald-400 hover:text-emerald-300"
                 >
-                  Chat sekarang →
+                  Chat sekarang
                 </a>
               </div>
             </div>
