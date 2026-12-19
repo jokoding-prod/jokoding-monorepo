@@ -42,14 +42,13 @@ const OrderForm = ({ isOpen, onClose, source = 'order_form', fromAd = false, ski
       onClose={onClose}
       // Klik di area gelap di luar kartu menutup pop-up.
       onClick={(e) => e.target === dialogRef.current && onClose()}
-      aria-labelledby="order-form-title"
+      aria-label="Form order"
       className="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] rounded-2xl bg-white p-0 shadow-2xl backdrop:bg-gray-950/70 backdrop:backdrop-blur-sm"
     >
       <form onSubmit={handleSubmit} className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4 mb-6">
           <div>
-            <h2 id="order-form-title" className="text-2xl font-bold text-gray-900">Form Order Singkat</h2>
-            <p className="text-sm text-gray-500 mt-1">Isi sebentar, lalu lanjut chat WhatsApp dengan pesan yang sudah rapi.</p>
+            <p className="text-sm text-gray-500">Isi sebentar, lalu lanjut chat WhatsApp dengan pesan yang sudah rapi.</p>
           </div>
           <button
             type="button"
