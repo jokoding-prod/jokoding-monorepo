@@ -5,7 +5,7 @@ import { buildOrderMessage } from './buildOrderMessage';
 import { trackLead } from '../lib/metaPixel';
 
 const TIPE = ['Tugas', 'Skripsi', 'Bisnis', 'Lainnya'];
-const JENIS = ['Web Development', 'Mobile Apps', 'Internet of Things', 'AI / Machine Learning', 'MATLAB', 'Jaringan', 'Lainnya'];
+const JENIS = ['Web Development', 'Mobile Apps', 'Internet of Things', 'MATLAB', 'AI / Machine Learning', 'Jaringan', 'Lainnya'];
 const DEADLINE = ['< 3 hari', '3–7 hari', '1–2 minggu', '> 2 minggu', 'Fleksibel'];
 const BUDGET = ['< 200rb', '200–500rb', '500rb–1jt', '1–3jt', '> 3jt', 'Belum tahu'];
 
