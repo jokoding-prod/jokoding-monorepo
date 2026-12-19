@@ -9,6 +9,12 @@ import {
 } from 'lucide-react';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { JOKI_AD } from '../landing/jokiAd';
+import project1 from '../assets/portfolio/project1.webp';
+import project2 from '../assets/portfolio/project2.webp';
+import project3 from '../assets/portfolio/project3.webp';
+import project4 from '../assets/portfolio/project4.webp';
+import project5 from '../assets/portfolio/project5.webp';
+import project6 from '../assets/portfolio/project6.webp';
 
 // Satu label untuk semua tombol WA: semuanya membuka chat yang sama.
 const CTA_LABEL = 'Konsultasi Gratis via WA';
@@ -53,19 +59,19 @@ const SERVICE_ICONS = {
   Skripsi: GraduationCap, 'Fix Error': Bug,
 };
 
-// Carousel layanan: 4 kartu terlihat (2 di HP), geser satu kartu tiap 2,5 detik, berulang tanpa henti.
-// Daftar digandakan; saat sampai salinan kedua, posisi dilompatkan ke awal tanpa animasi.
-// Berhenti saat disorot/difokus, dan tidak bergerak sama sekali bila pengguna memilih kurangi gerakan.
-const ServiceCarousel = ({ items }) => {
+// Carousel berulang: geser satu kartu tiap `interval` ms. Daftar digandakan; saat sampai salinan
+// kedua, posisi dilompatkan ke awal tanpa animasi. Berhenti saat disorot/difokus, dan diam total
+// bila pengguna memilih kurangi gerakan. `width` = kelas lebar kartu, `card` = lebar yang sama untuk geseran.
+const Carousel = ({ items, renderItem, width, card, interval = 2500, label }) => {
   const [index, setIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const t = setInterval(() => { setAnimate(true); setIndex((i) => i + 1); }, 2500);
+    const t = setInterval(() => { setAnimate(true); setIndex((i) => i + 1); }, interval);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, interval]);
 
   const onEnd = () => {
     if (index >= items.length) { setAnimate(false); setIndex(0); }
@@ -73,7 +79,10 @@ const ServiceCarousel = ({ items }) => {
 
   return (
     <div
-      className="overflow-hidden [--card:50%] md:[--card:25%]"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={label}
+      className={`overflow-hidden ${card}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -84,24 +93,47 @@ const ServiceCarousel = ({ items }) => {
         style={{ transform: `translateX(calc(${index} * var(--card) * -1))` }}
         className={`flex ${animate ? 'transition-transform duration-500 ease-out' : ''} motion-reduce:transition-none`}
       >
-        {[...items, ...items].map((label, i) => {
-          const Icon = SERVICE_ICONS[label] || Globe;
-          const clone = i >= items.length;
-          return (
-            <li key={i} aria-hidden={clone || undefined} className="w-1/2 shrink-0 px-2 md:w-1/4">
-              <div className="flex h-full flex-col items-center gap-3 rounded-2xl border border-gray-700 bg-gray-800/60 px-4 py-6 text-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
-                  <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
-                </span>
-                <span className="text-sm font-semibold text-white sm:text-base">{label}</span>
-              </div>
-            </li>
-          );
-        })}
+        {[...items, ...items].map((item, i) => (
+          <li key={i} aria-hidden={i >= items.length || undefined} className={`shrink-0 px-2 ${width}`}>
+            {renderItem(item)}
+          </li>
+        ))}
       </ul>
     </div>
   );
 };
+
+const ServiceCard = (label) => {
+  const Icon = SERVICE_ICONS[label] || Globe;
+  return (
+    <div className="flex h-full flex-col items-center gap-3 rounded-2xl border border-gray-700 bg-gray-800/60 px-4 py-6 text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+        <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
+      </span>
+      <span className="text-sm font-semibold text-white sm:text-base">{label}</span>
+    </div>
+  );
+};
+
+// Foto hasil kerja, sama dengan bagian Portofolio di beranda.
+const PORTFOLIO = [
+  { image: project1, title: 'Tomato Ripeness Classifier', type: 'Computer Vision' },
+  { image: project2, title: 'Website Jual Beli Gas LPG', type: 'Website' },
+  { image: project3, title: 'Website Jual Beli Kebaya', type: 'Website' },
+  { image: project4, title: 'IoT Monitoring Banjir', type: 'IoT' },
+  { image: project5, title: 'Career AI', type: 'AI Chatbot' },
+  { image: project6, title: 'Dipscript AI', type: 'Otomasi n8n' },
+];
+
+const PortfolioSlide = ({ image, title, type }) => (
+  <figure className="overflow-hidden rounded-2xl border border-gray-700 bg-gray-800">
+    <img src={image} alt={title} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+    <figcaption className="flex items-center justify-between gap-3 px-4 py-3">
+      <span className="text-sm font-semibold text-white">{title}</span>
+      <span className="shrink-0 text-xs text-gray-400">{type}</span>
+    </figcaption>
+  </figure>
+);
 
 const Faq = ({ q, a }) => {
   const [open, setOpen] = useState(false);
@@ -205,7 +237,7 @@ const JokiAdLanding = () => {
       <section id="lp-layanan" className="bg-gray-900 px-4 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-center text-3xl font-bold text-white">Bisa bantu tugas apa aja?</h2>
-          <div className="-mx-2 mt-8"><ServiceCarousel items={JOKI_AD.services} /></div>
+          <div className="-mx-2 mt-8"><Carousel items={JOKI_AD.services} renderItem={ServiceCard} width="w-1/2 md:w-1/4" card="[--card:50%] md:[--card:25%]" label="Layanan" /></div>
           <p className="mt-6 text-center text-gray-300">Tugasmu tidak ada di daftar? Tanya aja dulu, gratis.</p>
         </div>
       </section>
@@ -223,54 +255,66 @@ const JokiAdLanding = () => {
         </div>
       </section>
 
+      {/* PORTOFOLIO */}
+      <section id="lp-portofolio" className="bg-gray-900 px-4 py-16">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-center text-3xl font-bold text-white">Hasil kerja kami</h2>
+          <div className="-mx-2 mt-8">
+            <Carousel items={PORTFOLIO} renderItem={PortfolioSlide} width="w-full md:w-1/2 lg:w-1/3" card="[--card:100%] md:[--card:50%] lg:[--card:33.3333%]" interval={3000} label="Portofolio" />
+          </div>
+        </div>
+      </section>
+
       {/* TESTIMONI */}
-      <section id="lp-testimoni" className="bg-gray-900 px-4 py-16">
-        <h2 className="text-center text-3xl font-bold text-white">Kata mereka</h2>
+      <section id="lp-testimoni" className="px-4 py-16">
+        <h2 className="text-center text-3xl font-bold text-gray-900">Kata mereka</h2>
         <div className="mx-auto mt-8 grid max-w-5xl gap-4 md:grid-cols-3">
           {JOKI_AD.testimonials.map((t) => (
-            <figure key={t.name} className="rounded-2xl border border-gray-800 bg-gray-800/50 p-6">
-              <blockquote className="text-gray-300">“{t.text}”</blockquote>
-              <figcaption className="mt-4 text-sm"><span className="font-semibold text-white">{t.name}</span> <span className="text-gray-400">· {t.role}</span></figcaption>
+            <figure key={t.name} className="rounded-2xl border border-gray-200 bg-white p-6">
+              <blockquote className="text-gray-700">“{t.text}”</blockquote>
+              <figcaption className="mt-4 text-sm"><span className="font-semibold text-gray-900">{t.name}</span> <span className="text-gray-500">· {t.role}</span></figcaption>
             </figure>
           ))}
         </div>
       </section>
 
       {/* CARA ORDER */}
-      <section id="lp-cara-order" className="container mx-auto max-w-3xl px-4 py-16">
-        <h2 className="text-center text-3xl font-bold text-gray-900">Cara order, 4 langkah</h2>
+      <section id="lp-cara-order" className="bg-gray-900 px-4 py-16">
+        <div className="mx-auto max-w-3xl">
+        <h2 className="text-center text-3xl font-bold text-white">Cara order, 4 langkah</h2>
         <ol className="mt-8 space-y-4">
           {STEPS.map((s, i) => (
-            <li key={s} className="flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-900 font-semibold text-white">{i + 1}</span>
-              <span className="pt-1 text-gray-700">{s}</span>
+            <li key={s} className="flex items-start gap-4 rounded-2xl border border-gray-700 bg-gray-800/60 p-5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 font-semibold text-gray-900">{i + 1}</span>
+              <span className="pt-1 text-gray-200">{s}</span>
             </li>
           ))}
         </ol>
         <div className="mt-8 text-center"><WaButton /></div>
+        </div>
       </section>
 
       {/* FAQ */}
-      <section id="lp-faq" className="bg-gray-900 px-4 py-16">
+      <section id="lp-faq" className="px-4 py-16">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-center text-3xl font-bold text-white">Pertanyaan umum</h2>
+          <h2 className="text-center text-3xl font-bold text-gray-900">Pertanyaan umum</h2>
           <div className="mt-8 space-y-3">{JOKI_AD.faqs.map((f) => <Faq key={f.q} {...f} />)}</div>
         </div>
       </section>
 
       {/* CTA AKHIR */}
-      <section id="lp-cta" className="px-4 pt-16 pb-10 text-center">
-        <h2 className="text-3xl font-bold text-gray-900">Jangan tunggu deadline makin mepet</h2>
-        <ul className="mx-auto mt-6 max-w-md space-y-2 text-left text-gray-700">
+      <section id="lp-cta" className="bg-gray-900 px-4 pt-16 pb-10 text-center">
+        <h2 className="text-3xl font-bold text-white">Jangan tunggu deadline makin mepet</h2>
+        <ul className="mx-auto mt-6 max-w-md space-y-2 text-left text-gray-300">
           {['Konsultasi & cek harga gratis', 'Bayar DP 50%, sisanya setelah beres', 'Source code + penjelasan'].map((x) => (
-            <li key={x} className="flex items-center gap-2"><Ticks className="text-emerald-600" />{x}</li>
+            <li key={x} className="flex items-center gap-2"><Ticks />{x}</li>
           ))}
         </ul>
         <WaButton className="mt-8" />
       </section>
       {/* pb-32: ruang untuk bar WA yang menempel di bawah layar */}
-      <footer className="px-4 pb-32 text-center">
-        <p className="text-xs text-gray-500">© {new Date().getFullYear()} Jokoding · Semarang</p>
+      <footer className="bg-gray-900 px-4 pb-32 text-center">
+        <p className="text-xs text-gray-400">© {new Date().getFullYear()} Jokoding · Semarang</p>
       </footer>
 
       {/* Tombol WA menempel di bawah layar (HP & desktop) */}
