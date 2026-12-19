@@ -4,15 +4,15 @@ import { waLink } from '@jokoding/config';
 import { buildOrderMessage } from './buildOrderMessage';
 import { trackLead } from '../lib/metaPixel';
 
-// Sama dengan judul di section Services.
-const JENIS = ['Web Development', 'Mobile Apps', 'Internet of Things', 'AI & Deep Learning', 'Backend & API', 'Network & Server', 'Lainnya'];
+const TIPE = ['Tugas', 'Skripsi', 'Bisnis', 'Lainnya'];
+const JENIS = ['Web Development', 'Mobile Apps', 'Internet of Things', 'AI / Machine Learning', 'MATLAB', 'Jaringan', 'Lainnya'];
 const DEADLINE = ['< 3 hari', '3–7 hari', '1–2 minggu', '> 2 minggu', 'Fleksibel'];
 const BUDGET = ['< 200rb', '200–500rb', '500rb–1jt', '1–3jt', '> 3jt', 'Belum tahu'];
 
 // Untuk yang memilih "Lewati, langsung chat".
 const SKIP_MESSAGE = 'Halo kak, saya mau order/konsultasi joki koding.\n\nJenis Project:\nPenjelasan Project:\n\nMohon informasinya, terima kasih!';
 
-const EMPTY = { nama: '', jenis: '', deadline: '', budget: '', detail: '' };
+const EMPTY = { nama: '', tipe: '', jenis: '', deadline: '', budget: '', detail: '' };
 
 const OrderForm = ({ isOpen, onClose, source = 'order_form', fromAd = false, skipMessage = SKIP_MESSAGE }) => {
   const dialogRef = useRef(null);
@@ -75,6 +75,7 @@ const OrderForm = ({ isOpen, onClose, source = 'order_form', fromAd = false, ski
             />
           </label>
 
+          <ChipGroup label="Tipe Project" name="tipe" options={TIPE} value={data.tipe} onChange={set('tipe')} />
           <ChipGroup label="Jenis Project" name="jenis" options={JENIS} value={data.jenis} onChange={set('jenis')} required />
           <ChipGroup label="Deadline" name="deadline" options={DEADLINE} value={data.deadline} onChange={set('deadline')} />
           <ChipGroup label="Budget" name="budget" options={BUDGET} value={data.budget} onChange={set('budget')} />

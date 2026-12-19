@@ -5,6 +5,7 @@ describe('buildOrderMessage', () => {
   it('menyusun semua isian form menjadi pesan WhatsApp', () => {
     const message = buildOrderMessage({
       nama: 'Rian',
+      tipe: 'Skripsi',
       jenis: 'Web Development',
       deadline: '3–7 hari',
       budget: '500rb–1jt',
@@ -16,6 +17,7 @@ describe('buildOrderMessage', () => {
         'Halo kak, saya mau order joki koding.',
         '',
         'Nama: Rian',
+        'Tipe Project: Skripsi',
         'Jenis Project: Web Development',
         'Deadline: 3–7 hari',
         'Budget: 500rb–1jt',
@@ -29,6 +31,7 @@ describe('buildOrderMessage', () => {
   it('menulis "-" untuk isian opsional yang kosong', () => {
     const message = buildOrderMessage({ nama: 'Rian', jenis: 'IoT' });
 
+    expect(message).toContain('Tipe Project: -');
     expect(message).toContain('Deadline: -\nBudget: -\nDetail: -');
   });
 
