@@ -14,7 +14,7 @@ const SKIP_MESSAGE = 'Halo kak, saya mau order/konsultasi joki koding.\n\nJenis 
 
 const EMPTY = { nama: '', jenis: '', deadline: '', budget: '', detail: '' };
 
-const OrderForm = ({ isOpen, onClose }) => {
+const OrderForm = ({ isOpen, onClose, source = 'order_form', fromAd = false, skipMessage = SKIP_MESSAGE }) => {
   const dialogRef = useRef(null);
   const [data, setData] = useState(EMPTY);
 
@@ -30,8 +30,8 @@ const OrderForm = ({ isOpen, onClose }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    trackLead('order_form');
-    window.open(waLink(buildOrderMessage(data)), '_blank');
+    trackLead(source);
+    window.open(waLink(buildOrderMessage(data, { fromAd })), '_blank');
     onClose();
   };
 
@@ -99,7 +99,7 @@ const OrderForm = ({ isOpen, onClose }) => {
         </button>
 
         <a
-          href={waLink(SKIP_MESSAGE)}
+          href={waLink(skipMessage)}
           target="_blank"
           rel="noopener noreferrer"
           onClick={onClose}

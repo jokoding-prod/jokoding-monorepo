@@ -1,8 +1,8 @@
 // Landing page iklan (Click-to-WhatsApp) untuk /joki.
-// Halaman fokus: tanpa Navbar/Footer, setiap CTA membuka chat WhatsApp dengan pesan terisi.
-// Lead ke Meta Pixel dikirim otomatis oleh MetaPixelTracker (sumber = id section tombolnya).
+// Halaman fokus: tanpa Navbar/Footer. Setiap CTA membuka Form Order Singkat, lalu form membuka chat WhatsApp.
+// Lead ke Meta Pixel dikirim saat form dikirim (sumber joki_form) atau saat "Lewati, langsung chat" diklik.
 import { useId, useState } from 'react';
-import { waLink } from '@jokoding/config';
+import { useOrderForm } from '../order/OrderFormProvider';
 import { MessageCircle, ChevronDown, CheckCheck } from 'lucide-react';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { JOKI_AD } from '../landing/jokiAd';
@@ -11,18 +11,20 @@ import { JOKI_AD } from '../landing/jokiAd';
 const CTA_LABEL = 'Konsultasi Gratis via WA';
 
 // Aksen = emerald, sama dengan tombol di jokoding.id; teks gelap di atasnya (kontras 7:1).
-// Hanya tombol WA dan kartu contoh chat yang memakai aksen; sisanya netral.
-const WaButton = ({ text, label = CTA_LABEL, className = '' }) => (
-  <a
-    href={waLink(text)}
-    target="_blank"
-    rel="noopener noreferrer"
-    className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 text-base font-bold text-gray-900 transition-colors hover:bg-emerald-400 active:scale-[0.98] motion-reduce:active:scale-100 ${className}`}
-  >
-    <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
-    {label}
-  </a>
-);
+// Semua CTA membuka Form Order Singkat; tombol "Kirim ke WhatsApp" di form yang membuka chat.
+const WaButton = ({ label = CTA_LABEL, className = '' }) => {
+  const { open } = useOrderForm();
+  return (
+    <button
+      type="button"
+      onClick={() => open({ source: 'joki_form', fromAd: true, skipMessage: JOKI_AD.waMessage })}
+      className={`inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 text-base font-bold text-gray-900 transition-colors hover:bg-emerald-400 active:scale-[0.98] motion-reduce:active:scale-100 ${className}`}
+    >
+      <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
+      {label}
+    </button>
+  );
+};
 
 // Detail khas halaman ini: centang dua ala WhatsApp ("sudah dibaca").
 const Ticks = ({ className = '' }) => <CheckCheck size={16} strokeWidth={1.5} aria-hidden="true" className={`shrink-0 text-emerald-400 ${className}`} />;
@@ -57,7 +59,6 @@ const Faq = ({ q, a }) => {
 
 const JokiAdLanding = () => {
   useDocumentTitle(JOKI_AD.title);
-  const msg = JOKI_AD.waMessage;
 
   return (
     <main className="bg-[#f7f7f2]">
@@ -88,7 +89,7 @@ const JokiAdLanding = () => {
             </p>
 
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <WaButton text={msg} className="w-full sm:w-auto" />
+              <WaButton className="w-full sm:w-auto" />
               <a
                 href="#lp-cara-order"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gray-700 bg-gray-800/70 px-6 text-sm font-bold text-gray-200 min-h-12 transition-colors hover:border-gray-500 hover:text-white sm:w-auto"
@@ -188,7 +189,7 @@ const JokiAdLanding = () => {
             </li>
           ))}
         </ol>
-        <div className="mt-8 text-center"><WaButton text={msg} /></div>
+        <div className="mt-8 text-center"><WaButton /></div>
       </section>
 
       {/* FAQ */}
@@ -205,7 +206,7 @@ const JokiAdLanding = () => {
             <li key={x} className="flex items-center gap-2"><Ticks />{x}</li>
           ))}
         </ul>
-        <WaButton text={msg} className="mt-8" />
+        <WaButton className="mt-8" />
       </section>
       {/* pb-32: ruang untuk bar WA yang menempel di bawah layar */}
       <footer className="bg-gray-900 px-4 pb-32 text-center">
@@ -219,7 +220,7 @@ const JokiAdLanding = () => {
             <p className="text-sm font-semibold text-white">Butuh bantuan tugas coding?</p>
             <p className="text-xs text-gray-400">Konsultasi &amp; cek harga gratis via WhatsApp</p>
           </div>
-          <WaButton text={msg} className="w-full md:w-auto" />
+          <WaButton className="w-full md:w-auto" />
         </div>
       </div>
     </main>

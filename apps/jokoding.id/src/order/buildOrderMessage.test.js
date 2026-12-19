@@ -38,4 +38,10 @@ describe('buildOrderMessage', () => {
     expect(message).toContain('Nama: Rian\n');
     expect(message).toContain('Detail: -');
   });
+
+  it('menyebut iklan di baris pertama kalau form dibuka dari landing page iklan', () => {
+    const message = buildOrderMessage({ nama: 'Rian', jenis: 'IoT' }, { fromAd: true });
+
+    expect(message.split('\n')[0]).toBe('Halo kak, saya lihat iklan dan mau order joki koding.');
+  });
 });
