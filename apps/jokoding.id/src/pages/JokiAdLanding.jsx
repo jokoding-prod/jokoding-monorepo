@@ -3,25 +3,29 @@
 // Lead ke Meta Pixel dikirim otomatis oleh MetaPixelTracker (sumber = id section tombolnya).
 import { useId, useState } from 'react';
 import { waLink } from '@jokoding/config';
-import { MessageCircle, ChevronDown, CheckCircle } from 'lucide-react';
+import { MessageCircle, ChevronDown, CheckCheck } from 'lucide-react';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { JOKI_AD } from '../landing/jokiAd';
 
-// Glow hanya untuk CTA utama di hero (glow), tombol lain polos supaya hero tetap jadi fokus.
 // Satu label untuk semua tombol WA: semuanya membuka chat yang sama.
 const CTA_LABEL = 'Konsultasi Gratis via WA';
 
-const WaButton = ({ text, label = CTA_LABEL, className = '', glow = false }) => (
+// Aksen = hijau logo Jokoding (#44AA00), teks gelap di atasnya (kontras 5.9:1).
+// Hanya tombol WA dan kartu contoh chat yang memakai aksen; sisanya netral.
+const WaButton = ({ text, label = CTA_LABEL, className = '' }) => (
   <a
     href={waLink(text)}
     target="_blank"
     rel="noopener noreferrer"
-    className={`inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-7 py-4 text-base font-bold text-gray-900 ${glow ? 'shadow-[0_0_24px_rgba(16,185,129,0.45)]' : ''} transition-all hover:-translate-y-0.5 hover:bg-emerald-400 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${className}`}
+    className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#44aa00] px-6 text-base font-semibold text-gray-900 transition-colors hover:bg-[#52c000] active:scale-[0.98] motion-reduce:active:scale-100 ${className}`}
   >
-    <MessageCircle size={20} />
+    <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
     {label}
   </a>
 );
+
+// Detail khas halaman ini: centang dua ala WhatsApp ("sudah dibaca").
+const Ticks = ({ className = '' }) => <CheckCheck size={16} strokeWidth={1.5} aria-hidden="true" className={`shrink-0 text-[#44aa00] ${className}`} />;
 
 const BENEFITS = [
   { title: 'Deadline mepet? Gas', desc: 'Tugas kecil bisa selesai di hari yang sama. Timeline jelas sejak awal.' },
@@ -31,10 +35,10 @@ const BENEFITS = [
 ];
 
 const STEPS = [
-  'Klik tombol WhatsApp, ceritakan tugas & deadline-mu.',
-  'Dapat penawaran harga dan estimasi selesai (konsultasi gratis).',
-  'Bayar DP 50%, tugas langsung dikerjakan dengan update progres.',
-  'Terima hasil, cek, lalu lunasi. Revisi dibantu.',
+  'Klik tombol WhatsApp, ceritakan tugas & deadline-mu',
+  'Dapat penawaran harga dan estimasi selesai (konsultasi gratis)',
+  'Bayar DP 50%, tugas langsung dikerjakan dengan update progres',
+  'Terima hasil, cek, lalu lunasi. Revisi dibantu',
 ];
 
 const Faq = ({ q, a }) => {
@@ -44,7 +48,7 @@ const Faq = ({ q, a }) => {
     <div className="rounded-2xl border border-gray-200 bg-white">
       <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={id} className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left font-semibold text-gray-900">
         {q}
-        <ChevronDown size={18} aria-hidden="true" className={`shrink-0 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={18} strokeWidth={1.5} aria-hidden="true" className={`shrink-0 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
       </button>
       <p id={id} hidden={!open} className="px-5 pb-5 text-gray-600">{a}</p>
     </div>
@@ -64,7 +68,7 @@ const JokiAdLanding = () => {
       >
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="text-center lg:col-span-7 lg:text-left">
-            <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl">
+            <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl">
               Tugas coding numpuk? Serahin ke{' '}
               {/* Logo versi latar gelap: "joko" putih, "ding" tetap hijau logo. alt dibaca sebagai bagian judul. */}
               <span className="whitespace-nowrap">
@@ -84,29 +88,20 @@ const JokiAdLanding = () => {
             </p>
 
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <WaButton text={msg} className="w-full sm:w-auto" glow />
+              <WaButton text={msg} className="w-full sm:w-auto" />
               <a
                 href="#lp-cara-order"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-gray-700 bg-gray-800/70 px-6 py-4 text-sm font-semibold text-gray-200 transition-colors hover:border-gray-500 hover:text-white sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gray-700 bg-gray-800/70 px-6 text-sm font-semibold text-gray-200 min-h-12 transition-colors hover:border-gray-500 hover:text-white sm:w-auto"
               >
                 Lihat cara order
               </a>
             </div>
-
-            <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-gray-300 lg:justify-start">
-              {['DP 50% di awal', 'Source code + penjelasan', 'Privasi aman'].map((item) => (
-                <li key={item} className="flex items-center gap-1.5">
-                  <CheckCircle size={15} className="shrink-0 text-emerald-400" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Kartu pratinjau chat WhatsApp: memberi gambaran langsung alur konsultasi sebelum klik CTA */}
           <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
             <div className="rounded-3xl border border-gray-700/80 bg-gray-800/80 p-5">
-              <div className="flex items-center justify-between border-b border-gray-700/80 pb-3.5">
+              <div className="flex items-center justify-between border-b border-gray-700/80 pb-4">
                 <div className="flex items-center gap-3">
                   <img
                     src="/icon-192.png"
@@ -116,9 +111,9 @@ const JokiAdLanding = () => {
                     className="h-10 w-10 rounded-full border border-gray-700 bg-gray-900 object-cover"
                   />
                   <div className="text-left">
-                    <p className="text-sm font-bold text-white">Jokoding</p>
-                    <p className="flex items-center gap-1.5 text-xs text-emerald-400">
-                      <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
+                    <p className="text-sm font-semibold text-white">Jokoding</p>
+                    <p className="flex items-center gap-2 text-xs text-gray-300">
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-[#44aa00]" aria-hidden="true" />
                       Konsultasi &amp; cek harga
                     </p>
                   </div>
@@ -129,15 +124,17 @@ const JokiAdLanding = () => {
               </div>
 
               <div className="mt-4 space-y-3 text-left text-sm">
-                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-emerald-600/25 px-4 py-2.5 text-gray-100 ring-1 ring-emerald-500/30">
+                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#44aa00]/20 px-4 py-2 text-gray-100 ring-1 ring-[#44aa00]/30">
                   Halo kak, tugas web Laravel deadline besok malam bisa dibantu?
+                  <span className="mt-1 flex items-center justify-end gap-1 text-xs text-gray-400">23.14 <Ticks /></span>
                 </div>
-                <div className="mr-auto max-w-[88%] rounded-2xl rounded-tl-sm bg-gray-900/90 px-4 py-2.5 text-gray-200 ring-1 ring-gray-700/80">
+                <div className="mr-auto max-w-[88%] rounded-2xl rounded-tl-sm bg-gray-900/90 px-4 py-2 text-gray-200 ring-1 ring-gray-700/80">
                   Bisa! Kirim aja detail tugas &amp; deadline-nya, nanti langsung kami kirim estimasi harga.
+                  <span className="mt-1 block text-right text-xs text-gray-400">23.15</span>
                 </div>
               </div>
 
-              <p className="mt-4 border-t border-gray-700/80 pt-3.5 text-xs text-gray-300">Konsultasi gratis, tanpa wajib order</p>
+              <p className="mt-4 border-t border-gray-700/80 pt-4 text-xs text-gray-300">Konsultasi gratis, tanpa wajib order</p>
             </div>
           </div>
         </div>
@@ -145,7 +142,7 @@ const JokiAdLanding = () => {
 
       {/* LAYANAN */}
       <section id="lp-layanan" className="container mx-auto max-w-5xl px-4 py-16">
-        <h2 className="text-center text-3xl font-bold text-gray-900">Bisa bantu tugas apa aja?</h2>
+        <h2 className="text-center text-3xl font-semibold text-gray-900">Bisa bantu tugas apa aja?</h2>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           {JOKI_AD.services.map((s) => (
             <span key={s} className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700">{s}</span>
@@ -156,11 +153,11 @@ const JokiAdLanding = () => {
 
       {/* KENAPA */}
       <section id="lp-kenapa" className="container mx-auto max-w-5xl px-4 pb-16">
-        <h2 className="text-center text-3xl font-bold text-gray-900">Kenapa Jokoding?</h2>
+        <h2 className="text-center text-3xl font-semibold text-gray-900">Kenapa Jokoding?</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {BENEFITS.map(({ title, desc }) => (
             <div key={title} className="rounded-2xl border border-gray-200 bg-white p-6">
-              <h3 className="text-lg font-bold text-gray-900">{title}</h3>
+              <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
               <p className="mt-1 text-gray-600">{desc}</p>
             </div>
           ))}
@@ -169,7 +166,7 @@ const JokiAdLanding = () => {
 
       {/* TESTIMONI */}
       <section id="lp-testimoni" className="bg-gray-900 px-4 py-16">
-        <h2 className="text-center text-3xl font-bold text-white">Kata mereka</h2>
+        <h2 className="text-center text-3xl font-semibold text-white">Kata mereka</h2>
         <div className="mx-auto mt-8 grid max-w-5xl gap-4 md:grid-cols-3">
           {JOKI_AD.testimonials.map((t) => (
             <figure key={t.name} className="rounded-2xl border border-gray-800 bg-gray-800/50 p-6">
@@ -182,11 +179,11 @@ const JokiAdLanding = () => {
 
       {/* CARA ORDER */}
       <section id="lp-cara-order" className="container mx-auto max-w-3xl px-4 py-16">
-        <h2 className="text-center text-3xl font-bold text-gray-900">Cara order, 4 langkah</h2>
+        <h2 className="text-center text-3xl font-semibold text-gray-900">Cara order, 4 langkah</h2>
         <ol className="mt-8 space-y-4">
           {STEPS.map((s, i) => (
             <li key={s} className="flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 font-bold text-white">{i + 1}</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-900 font-semibold text-white">{i + 1}</span>
               <span className="pt-1 text-gray-700">{s}</span>
             </li>
           ))}
@@ -196,16 +193,16 @@ const JokiAdLanding = () => {
 
       {/* FAQ */}
       <section id="lp-faq" className="container mx-auto max-w-3xl px-4 pb-16">
-        <h2 className="text-center text-3xl font-bold text-gray-900">Pertanyaan umum</h2>
+        <h2 className="text-center text-3xl font-semibold text-gray-900">Pertanyaan umum</h2>
         <div className="mt-8 space-y-3">{JOKI_AD.faqs.map((f) => <Faq key={f.q} {...f} />)}</div>
       </section>
 
       {/* CTA AKHIR */}
       <section id="lp-cta" className="bg-gray-900 px-4 pt-16 pb-10 text-center">
-        <h2 className="text-3xl font-bold text-white">Jangan tunggu deadline makin mepet</h2>
+        <h2 className="text-3xl font-semibold text-white">Jangan tunggu deadline makin mepet</h2>
         <ul className="mx-auto mt-6 max-w-md space-y-2 text-left text-gray-300">
           {['Konsultasi & cek harga gratis', 'Bayar DP 50%, sisanya setelah beres', 'Source code + penjelasan'].map((x) => (
-            <li key={x} className="flex gap-2"><CheckCircle className="shrink-0 text-emerald-500" size={20} />{x}</li>
+            <li key={x} className="flex items-center gap-2"><Ticks />{x}</li>
           ))}
         </ul>
         <WaButton text={msg} className="mt-8" />
@@ -222,7 +219,7 @@ const JokiAdLanding = () => {
             <p className="text-sm font-semibold text-white">Butuh bantuan tugas coding?</p>
             <p className="text-xs text-gray-400">Konsultasi &amp; cek harga gratis via WhatsApp</p>
           </div>
-          <WaButton text={msg} className="w-full py-3 md:w-auto md:px-6" />
+          <WaButton text={msg} className="w-full md:w-auto" />
         </div>
       </div>
     </main>
