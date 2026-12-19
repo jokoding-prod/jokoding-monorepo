@@ -17,7 +17,7 @@ const WaButton = ({ text, label = CTA_LABEL, className = '' }) => (
     href={waLink(text)}
     target="_blank"
     rel="noopener noreferrer"
-    className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 text-base font-semibold text-gray-900 transition-colors hover:bg-emerald-400 active:scale-[0.98] motion-reduce:active:scale-100 ${className}`}
+    className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 text-base font-bold text-gray-900 transition-colors hover:bg-emerald-400 active:scale-[0.98] motion-reduce:active:scale-100 ${className}`}
   >
     <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
     {label}
@@ -68,7 +68,7 @@ const JokiAdLanding = () => {
       >
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="text-center lg:col-span-7 lg:text-left">
-            <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl">
+            <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl">
               Tugas coding numpuk? Serahin ke{' '}
               {/* Logo versi latar gelap: "joko" putih, "ding" tetap hijau logo. alt dibaca sebagai bagian judul. */}
               <span className="whitespace-nowrap">
@@ -91,7 +91,7 @@ const JokiAdLanding = () => {
               <WaButton text={msg} className="w-full sm:w-auto" />
               <a
                 href="#lp-cara-order"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gray-700 bg-gray-800/70 px-6 text-sm font-semibold text-gray-200 min-h-12 transition-colors hover:border-gray-500 hover:text-white sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gray-700 bg-gray-800/70 px-6 text-sm font-bold text-gray-200 min-h-12 transition-colors hover:border-gray-500 hover:text-white sm:w-auto"
               >
                 Lihat cara order
               </a>
@@ -142,7 +142,7 @@ const JokiAdLanding = () => {
 
       {/* LAYANAN */}
       <section id="lp-layanan" className="container mx-auto max-w-5xl px-4 py-16">
-        <h2 className="text-center text-3xl font-semibold text-gray-900">Bisa bantu tugas apa aja?</h2>
+        <h2 className="text-center text-3xl font-bold text-gray-900">Bisa bantu tugas apa aja?</h2>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           {JOKI_AD.services.map((s) => (
             <span key={s} className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700">{s}</span>
@@ -153,11 +153,11 @@ const JokiAdLanding = () => {
 
       {/* KENAPA */}
       <section id="lp-kenapa" className="container mx-auto max-w-5xl px-4 pb-16">
-        <h2 className="text-center text-3xl font-semibold text-gray-900">Kenapa Jokoding?</h2>
+        <h2 className="text-center text-3xl font-bold text-gray-900">Kenapa Jokoding?</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {BENEFITS.map(({ title, desc }) => (
             <div key={title} className="rounded-2xl border border-gray-200 bg-white p-6">
-              <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+              <h3 className="text-lg font-bold text-gray-900">{title}</h3>
               <p className="mt-1 text-gray-600">{desc}</p>
             </div>
           ))}
@@ -166,7 +166,7 @@ const JokiAdLanding = () => {
 
       {/* TESTIMONI */}
       <section id="lp-testimoni" className="bg-gray-900 px-4 py-16">
-        <h2 className="text-center text-3xl font-semibold text-white">Kata mereka</h2>
+        <h2 className="text-center text-3xl font-bold text-white">Kata mereka</h2>
         <div className="mx-auto mt-8 grid max-w-5xl gap-4 md:grid-cols-3">
           {JOKI_AD.testimonials.map((t) => (
             <figure key={t.name} className="rounded-2xl border border-gray-800 bg-gray-800/50 p-6">
@@ -179,7 +179,7 @@ const JokiAdLanding = () => {
 
       {/* CARA ORDER */}
       <section id="lp-cara-order" className="container mx-auto max-w-3xl px-4 py-16">
-        <h2 className="text-center text-3xl font-semibold text-gray-900">Cara order, 4 langkah</h2>
+        <h2 className="text-center text-3xl font-bold text-gray-900">Cara order, 4 langkah</h2>
         <ol className="mt-8 space-y-4">
           {STEPS.map((s, i) => (
             <li key={s} className="flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5">
@@ -193,13 +193,13 @@ const JokiAdLanding = () => {
 
       {/* FAQ */}
       <section id="lp-faq" className="container mx-auto max-w-3xl px-4 pb-16">
-        <h2 className="text-center text-3xl font-semibold text-gray-900">Pertanyaan umum</h2>
+        <h2 className="text-center text-3xl font-bold text-gray-900">Pertanyaan umum</h2>
         <div className="mt-8 space-y-3">{JOKI_AD.faqs.map((f) => <Faq key={f.q} {...f} />)}</div>
       </section>
 
       {/* CTA AKHIR */}
       <section id="lp-cta" className="bg-gray-900 px-4 pt-16 pb-10 text-center">
-        <h2 className="text-3xl font-semibold text-white">Jangan tunggu deadline makin mepet</h2>
+        <h2 className="text-3xl font-bold text-white">Jangan tunggu deadline makin mepet</h2>
         <ul className="mx-auto mt-6 max-w-md space-y-2 text-left text-gray-300">
           {['Konsultasi & cek harga gratis', 'Bayar DP 50%, sisanya setelah beres', 'Source code + penjelasan'].map((x) => (
             <li key={x} className="flex items-center gap-2"><Ticks />{x}</li>
