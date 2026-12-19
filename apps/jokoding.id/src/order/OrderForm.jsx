@@ -75,8 +75,8 @@ const OrderForm = ({ isOpen, onClose, source = 'order_form', fromAd = false, ski
             />
           </label>
 
-          <ChipGroup label="Tipe Project" name="tipe" options={TIPE} value={data.tipe} onChange={set('tipe')} />
           <ChipGroup label="Jenis Project" name="jenis" options={JENIS} value={data.jenis} onChange={set('jenis')} required />
+          <ChipGroup label="Tipe Project" name="tipe" options={TIPE} value={data.tipe} onChange={set('tipe')} />
           <ChipGroup label="Deadline" name="deadline" options={DEADLINE} value={data.deadline} onChange={set('deadline')} />
           <ChipGroup label="Budget" name="budget" options={BUDGET} value={data.budget} onChange={set('budget')} />
 
