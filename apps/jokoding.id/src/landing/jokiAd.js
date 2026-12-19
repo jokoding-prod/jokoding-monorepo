@@ -7,9 +7,10 @@ export const JOKI_AD = {
   title: 'Joki Tugas Coding & IT Mahasiswa - Konsultasi Gratis | Jokoding',
   description: 'Joki tugas coding, website, aplikasi, IoT, machine learning, dan skripsi. Konsultasi gratis via WhatsApp, harga ramah mahasiswa.',
   waMessage: 'Halo Jokoding, saya lihat iklan dan mau konsultasi joki tugas. Tugasnya tentang: ',
+  // Label pendek untuk kartu layanan; ikon dipasang di halaman (JokiAdLanding).
   services: [
-    'Website & CRUD', 'Aplikasi Android', 'IoT & Arduino', 'Machine Learning', 'Computer Vision',
-    'Data Analysis', 'Sistem Pendukung Keputusan', 'Cisco Packet Tracer', 'Skripsi & Tugas Akhir', 'Debug & Fix Error',
+    'Website', 'Aplikasi Android', 'IoT & Arduino', 'Machine Learning', 'Computer Vision',
+    'Analisis Data', 'SPK', 'Jaringan', 'Skripsi', 'Fix Error',
   ],
   testimonials: [
     { text: 'Awalnya ragu karena deadline tinggal beberapa jam lagi, ternyata tim Jokoding gercep banget. Baru order langsung digarap, 1 jam kelar.', name: 'Rian S*****a', role: 'Mahasiswa Teknik Informatika' },
