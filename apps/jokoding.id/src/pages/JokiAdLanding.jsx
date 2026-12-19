@@ -10,14 +10,14 @@ import { JOKI_AD } from '../landing/jokiAd';
 // Satu label untuk semua tombol WA: semuanya membuka chat yang sama.
 const CTA_LABEL = 'Konsultasi Gratis via WA';
 
-// Aksen = hijau logo Jokoding (#44AA00), teks gelap di atasnya (kontras 5.9:1).
+// Aksen = emerald, sama dengan tombol di jokoding.id; teks gelap di atasnya (kontras 7:1).
 // Hanya tombol WA dan kartu contoh chat yang memakai aksen; sisanya netral.
 const WaButton = ({ text, label = CTA_LABEL, className = '' }) => (
   <a
     href={waLink(text)}
     target="_blank"
     rel="noopener noreferrer"
-    className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#44aa00] px-6 text-base font-semibold text-gray-900 transition-colors hover:bg-[#52c000] active:scale-[0.98] motion-reduce:active:scale-100 ${className}`}
+    className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 text-base font-semibold text-gray-900 transition-colors hover:bg-emerald-400 active:scale-[0.98] motion-reduce:active:scale-100 ${className}`}
   >
     <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
     {label}
@@ -25,7 +25,7 @@ const WaButton = ({ text, label = CTA_LABEL, className = '' }) => (
 );
 
 // Detail khas halaman ini: centang dua ala WhatsApp ("sudah dibaca").
-const Ticks = ({ className = '' }) => <CheckCheck size={16} strokeWidth={1.5} aria-hidden="true" className={`shrink-0 text-[#44aa00] ${className}`} />;
+const Ticks = ({ className = '' }) => <CheckCheck size={16} strokeWidth={1.5} aria-hidden="true" className={`shrink-0 text-emerald-400 ${className}`} />;
 
 const BENEFITS = [
   { title: 'Deadline mepet? Gas', desc: 'Tugas kecil bisa selesai di hari yang sama. Timeline jelas sejak awal.' },
@@ -113,7 +113,7 @@ const JokiAdLanding = () => {
                   <div className="text-left">
                     <p className="text-sm font-semibold text-white">Jokoding</p>
                     <p className="flex items-center gap-2 text-xs text-gray-300">
-                      <span className="h-2 w-2 shrink-0 rounded-full bg-[#44aa00]" aria-hidden="true" />
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
                       Konsultasi &amp; cek harga
                     </p>
                   </div>
@@ -124,7 +124,7 @@ const JokiAdLanding = () => {
               </div>
 
               <div className="mt-4 space-y-3 text-left text-sm">
-                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#44aa00]/20 px-4 py-2 text-gray-100 ring-1 ring-[#44aa00]/30">
+                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-emerald-600/25 px-4 py-2 text-gray-100 ring-1 ring-emerald-500/30">
                   Halo kak, tugas web Laravel deadline besok malam bisa dibantu?
                   <span className="mt-1 flex items-center justify-end gap-1 text-xs text-gray-400">23.14 <Ticks /></span>
                 </div>
