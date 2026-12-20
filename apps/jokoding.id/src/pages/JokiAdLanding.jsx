@@ -4,7 +4,7 @@
 import { useEffect, useId, useState } from 'react';
 import { useOrderForm } from '../order/OrderFormProvider';
 import {
-  MessageCircle, ChevronDown, CheckCheck,
+  MessageCircle, ChevronDown, ChevronLeft, ChevronRight, CheckCheck,
 } from 'lucide-react';
 import {
   SiLaravel, SiAndroid, SiArduino, SiTensorflow, SiPandas, SiPhp, SiCisco, SiLatex, SiStackoverflow,
@@ -89,7 +89,7 @@ const SERVICE_ICONS = {
 // Carousel berulang: geser satu kartu tiap `interval` ms. Daftar digandakan; saat sampai salinan
 // kedua, posisi dilompatkan ke awal tanpa animasi. Berhenti saat disorot/difokus, dan diam total
 // bila pengguna memilih kurangi gerakan. `width` = kelas lebar kartu, `card` = lebar yang sama untuk geseran.
-const Carousel = ({ items, renderItem, width, card, interval = 2500, label }) => {
+const Carousel = ({ items, renderItem, width, card, interval = 2500, label, arrows = false }) => {
   const [index, setIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
@@ -104,17 +104,38 @@ const Carousel = ({ items, renderItem, width, card, interval = 2500, label }) =>
     if (index >= items.length) { setAnimate(false); setIndex(0); }
   };
 
+  const next = () => { if (index < items.length) { setAnimate(true); setIndex(index + 1); } };
+  const prev = () => {
+    if (index > 0) { setAnimate(true); setIndex(index - 1); return; }
+    // Dari awal: lompat diam-diam ke salinan kedua, lalu geser mundur satu.
+    setAnimate(false);
+    setIndex(items.length);
+    requestAnimationFrame(() => requestAnimationFrame(() => { setAnimate(true); setIndex(items.length - 1); }));
+  };
+  const arrowCls = 'absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-gray-900 shadow-md ring-1 ring-gray-200 transition-colors hover:bg-gray-100';
+
   return (
     <div
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
-      className={`overflow-hidden ${card}`}
+      className={`relative ${card}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
+      {arrows && (
+        <>
+          <button type="button" onClick={prev} aria-label="Sebelumnya" className={`${arrowCls} left-0 md:-left-4`}>
+            <ChevronLeft size={20} strokeWidth={2} aria-hidden="true" />
+          </button>
+          <button type="button" onClick={next} aria-label="Berikutnya" className={`${arrowCls} right-0 md:-right-4`}>
+            <ChevronRight size={20} strokeWidth={2} aria-hidden="true" />
+          </button>
+        </>
+      )}
+      <div className="overflow-hidden">
       <ul
         onTransitionEnd={onEnd}
         style={{ transform: `translateX(calc(${index} * var(--card) * -1))` }}
@@ -126,6 +147,7 @@ const Carousel = ({ items, renderItem, width, card, interval = 2500, label }) =>
           </li>
         ))}
       </ul>
+      </div>
     </div>
   );
 };
@@ -174,22 +196,19 @@ const PortfolioSlide = ({ image, title, type }) => (
 
 // Potongan bubble chat WhatsApp asli (nama, nomor, dan foto pelanggan tidak ikut). Satu format, satu slider.
 const TESTIMONI = [
-  { image: testi5, label: 'Lulus sidang tugas akhir', alt: 'Chat pelanggan: besok aku sidang, thanks udah membantu penyelesaian tugas akhir' },
-  { image: testi1, label: 'Juara 1 lomba', alt: 'Chat pelanggan: makasih atas bantuannya, i get 1st place' },
-  { image: testi7, label: 'Selesai, tinggal wisuda', alt: 'Chat pelanggan: aku dah selesai, tinggal nunggu wisuda' },
-  { image: testi6, label: 'Siap ditanya dosen', alt: 'Chat pelanggan: makasih udah jelasin sedetail kemarin pas gmeet, aku bisa jawab dan meyakinkan' },
-  { image: testi3, label: 'Simulasi MATLAB', alt: 'Chat pelanggan: sipp kak mantap, bener seperti itu' },
-  { image: testi2, label: 'Web game turnamen', alt: 'Chat pelanggan: terima kasih banyak atas laporan progresnya' },
-  { image: testi4, label: 'Alat IoT penyiram tanaman', alt: 'Update progres alat IoT penyiram tanaman ke pelanggan' },
+  { image: testi5, alt: 'Chat pelanggan: besok aku sidang, thanks udah membantu penyelesaian tugas akhir' },
+  { image: testi1, alt: 'Chat pelanggan: makasih atas bantuannya, i get 1st place' },
+  { image: testi7, alt: 'Chat pelanggan: aku dah selesai, tinggal nunggu wisuda' },
+  { image: testi6, alt: 'Chat pelanggan: makasih udah jelasin sedetail kemarin pas gmeet, aku bisa jawab dan meyakinkan' },
+  { image: testi3, alt: 'Chat pelanggan: sipp kak mantap, bener seperti itu' },
+  { image: testi2, alt: 'Chat pelanggan: terima kasih banyak atas laporan progresnya' },
+  { image: testi4, alt: 'Update progres alat IoT penyiram tanaman ke pelanggan' },
 ];
 
-const TestiSlide = ({ image, label, alt }) => (
-  <figure className="flex h-full flex-col overflow-hidden rounded-2xl bg-[#0b0d10]">
-    <div className="flex aspect-[16/10] items-center justify-center">
-      <img src={image} alt={alt} loading="lazy" className="h-full w-full object-contain" />
-    </div>
-    <figcaption className="mt-auto border-t border-white/10 bg-gray-900 px-4 py-3 text-sm font-semibold text-white">{label}</figcaption>
-  </figure>
+const TestiSlide = ({ image, alt }) => (
+  <div className="flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl bg-[#0b0d10]">
+    <img src={image} alt={alt} loading="lazy" className="h-full w-full object-contain" />
+  </div>
 );
 
 const Faq = ({ q, a }) => {
@@ -333,7 +352,7 @@ const JokiAdLanding = () => {
         <h2 className="text-center text-3xl font-bold text-gray-900">Kata mereka</h2>
         <p className="mt-2 text-center text-gray-600">Testimoni asli dari client, dijamin hasilnya bikin puas!</p>
         <div className="mx-auto mt-8 max-w-5xl"><div className="-mx-2">
-          <Carousel items={TESTIMONI} renderItem={TestiSlide} width="w-full sm:w-1/2 lg:w-1/3" card="[--card:100%] sm:[--card:50%] lg:[--card:33.3333%]" interval={3500} label="Testimoni" />
+          <Carousel items={TESTIMONI} renderItem={TestiSlide} width="w-full sm:w-1/2 lg:w-1/3" card="[--card:100%] sm:[--card:50%] lg:[--card:33.3333%]" interval={3500} label="Testimoni" arrows />
         </div></div>
       </section>
 
