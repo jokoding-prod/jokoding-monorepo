@@ -172,29 +172,24 @@ const PortfolioSlide = ({ image, title, type }) => (
   </figure>
 );
 
-// Screenshot chat WhatsApp asli; nama, nomor, dan foto pelanggan sudah dipotong/diburamkan.
+// Potongan bubble chat WhatsApp asli (nama, nomor, dan foto pelanggan tidak ikut). Satu format, satu slider.
 const TESTIMONI = [
-  { image: testi1, alt: 'Chat pelanggan: makasih atas bantuannya, i get 1st place' },
-  { image: testi2, alt: 'Chat pelanggan web game: terima kasih atas laporan progresnya' },
-  { image: testi3, alt: 'Chat pelanggan MATLAB OTFS: sipp kak mantap, bener seperti itu' },
-  { image: testi4, alt: 'Chat pelanggan IoT penyiram tanaman: update progres alat' },
+  { image: testi5, label: 'Lulus sidang tugas akhir', alt: 'Chat pelanggan: besok aku sidang, thanks udah membantu penyelesaian tugas akhir' },
+  { image: testi1, label: 'Juara 1 lomba', alt: 'Chat pelanggan: makasih atas bantuannya, i get 1st place' },
+  { image: testi7, label: 'Selesai, tinggal wisuda', alt: 'Chat pelanggan: aku dah selesai, tinggal nunggu wisuda' },
+  { image: testi6, label: 'Siap ditanya dosen', alt: 'Chat pelanggan: makasih udah jelasin sedetail kemarin pas gmeet, aku bisa jawab dan meyakinkan' },
+  { image: testi3, label: 'Simulasi MATLAB', alt: 'Chat pelanggan: sipp kak mantap, bener seperti itu' },
+  { image: testi2, label: 'Web game turnamen', alt: 'Chat pelanggan: terima kasih banyak atas laporan progresnya' },
+  { image: testi4, label: 'Alat IoT penyiram tanaman', alt: 'Update progres alat IoT penyiram tanaman ke pelanggan' },
 ];
 
-// Potongan bubble chat (lebar), ditampilkan menurun di bawah slider.
-const TESTI_BUBBLE = [
-  { image: testi5, alt: 'Chat pelanggan: besok aku sidang, thanks udah membantu penyelesaian tugas akhir' },
-  { image: testi6, alt: 'Chat pelanggan: makasih udah jelasin sedetail kemarin pas gmeet, aku bisa jawab dan meyakinkan' },
-  { image: testi7, alt: 'Chat pelanggan: aku dah selesai, tinggal nunggu wisuda' },
-];
-
-const BubbleSlide = ({ image, alt }) => (
-  <div className="rounded-2xl bg-gray-900 p-3">
-    <img src={image} alt={alt} loading="lazy" className="h-auto w-full rounded-xl" />
-  </div>
-);
-
-const TestiSlide = ({ image, alt }) => (
-  <img src={image} alt={alt} loading="lazy" width="642" height="1110" className="h-auto w-full rounded-2xl border border-gray-200 bg-gray-900" />
+const TestiSlide = ({ image, label, alt }) => (
+  <figure className="flex h-full flex-col overflow-hidden rounded-2xl bg-[#0b0d10]">
+    <div className="flex aspect-[16/10] items-center justify-center">
+      <img src={image} alt={alt} loading="lazy" className="h-full w-full object-contain" />
+    </div>
+    <figcaption className="mt-auto border-t border-white/10 bg-gray-900 px-4 py-3 text-sm font-semibold text-white">{label}</figcaption>
+  </figure>
 );
 
 const Faq = ({ q, a }) => {
@@ -336,13 +331,10 @@ const JokiAdLanding = () => {
       {/* TESTIMONI */}
       <section id="lp-testimoni" className="px-4 py-16">
         <h2 className="text-center text-3xl font-bold text-gray-900">Kata mereka</h2>
-        <p className="mt-2 text-center text-gray-600">Screenshot chat asli dengan pelanggan, identitas disamarkan</p>
+        <p className="mt-2 text-center text-gray-600">Testimoni asli dari client, dijamin hasilnya bikin puas!</p>
         <div className="mx-auto mt-8 max-w-5xl"><div className="-mx-2">
-          <Carousel items={TESTIMONI} renderItem={TestiSlide} width="w-4/5 sm:w-1/2 lg:w-1/3" card="[--card:80%] sm:[--card:50%] lg:[--card:33.3333%]" interval={3500} label="Testimoni" />
+          <Carousel items={TESTIMONI} renderItem={TestiSlide} width="w-full sm:w-1/2 lg:w-1/3" card="[--card:100%] sm:[--card:50%] lg:[--card:33.3333%]" interval={3500} label="Testimoni" />
         </div></div>
-        <ul className="mx-auto mt-6 max-w-2xl space-y-4">
-          {TESTI_BUBBLE.map((t) => <li key={t.alt}>{BubbleSlide(t)}</li>)}
-        </ul>
       </section>
 
       {/* CARA ORDER */}
