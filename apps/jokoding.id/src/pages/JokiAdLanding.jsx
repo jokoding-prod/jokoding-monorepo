@@ -13,6 +13,9 @@ import testi1 from '../assets/testimoni/testi1.webp';
 import testi2 from '../assets/testimoni/testi2.webp';
 import testi3 from '../assets/testimoni/testi3.webp';
 import testi4 from '../assets/testimoni/testi4.webp';
+import testi5 from '../assets/testimoni/testi5.webp';
+import testi6 from '../assets/testimoni/testi6.webp';
+import testi7 from '../assets/testimoni/testi7.webp';
 import project1 from '../assets/portfolio/project1.webp';
 import project2 from '../assets/portfolio/project2.webp';
 import project3 from '../assets/portfolio/project3.webp';
@@ -145,6 +148,13 @@ const TESTIMONI = [
   { image: testi2, alt: 'Chat pelanggan web game: terima kasih atas laporan progresnya' },
   { image: testi3, alt: 'Chat pelanggan MATLAB OTFS: sipp kak mantap, bener seperti itu' },
   { image: testi4, alt: 'Chat pelanggan IoT penyiram tanaman: update progres alat' },
+];
+
+// Potongan bubble chat (lebar), ditampilkan sebagai kartu di bawah slider.
+const TESTI_BUBBLE = [
+  { image: testi5, alt: 'Chat pelanggan: besok aku sidang, thanks udah membantu penyelesaian tugas akhir' },
+  { image: testi6, alt: 'Chat pelanggan: makasih udah jelasin sedetail kemarin pas gmeet, aku bisa jawab dan meyakinkan' },
+  { image: testi7, alt: 'Chat pelanggan: aku dah selesai, tinggal nunggu wisuda' },
 ];
 
 const TestiSlide = ({ image, alt }) => (
@@ -288,6 +298,13 @@ const JokiAdLanding = () => {
         <div className="mx-auto mt-8 max-w-5xl"><div className="-mx-2">
           <Carousel items={TESTIMONI} renderItem={TestiSlide} width="w-4/5 sm:w-1/2 lg:w-1/3" card="[--card:80%] sm:[--card:50%] lg:[--card:33.3333%]" interval={3500} label="Testimoni" />
         </div></div>
+        <div className="mx-auto mt-6 grid max-w-5xl items-center gap-4 md:grid-cols-3">
+          {TESTI_BUBBLE.map(({ image, alt }) => (
+            <div key={alt} className="flex h-full items-center rounded-2xl bg-gray-900 p-3">
+              <img src={image} alt={alt} loading="lazy" className="h-auto w-full rounded-xl" />
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* CARA ORDER */}
