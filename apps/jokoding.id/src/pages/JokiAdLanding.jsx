@@ -165,7 +165,7 @@ const ServiceCard = (label) => {
   );
 };
 
-// Layanan dikelompokkan per 2 (satu kolom berisi 2 kartu) untuk grid 2x2 di HP.
+// Layanan dikelompokkan per 2 (satu kolom berisi 2 kartu) supaya tampil 2 baris.
 const SERVICE_PAIRS = JOKI_AD.services.reduce((acc, label, i) => (i % 2 ? acc[acc.length - 1].push(label) : acc.push([label]), acc), []);
 const ServicePair = (pair) => (
   <div className="flex h-full flex-col gap-4">{pair.map((label) => <div key={label} className="flex-1">{ServiceCard(label)}</div>)}</div>
@@ -314,13 +314,8 @@ const JokiAdLanding = () => {
       <section id="lp-layanan" className="bg-gray-900 px-4 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-center text-3xl font-bold text-white">Bisa bantu tugas apa aja?</h2>
-          <div className="-mx-2 mt-8">{/* HP: grid 2x2 (4 kartu terlihat), geser per kolom. Desktop: 1 baris 4 kartu. */}
-            <div className="md:hidden">
-              <Carousel items={SERVICE_PAIRS} renderItem={ServicePair} width="w-1/2" card="[--card:50%]" label="Layanan" />
-            </div>
-            <div className="hidden md:block">
-              <Carousel items={JOKI_AD.services} renderItem={ServiceCard} width="w-1/4" card="[--card:25%]" label="Layanan" />
-            </div></div>
+          <div className="-mx-2 mt-8">{/* 2 baris: HP 2 kolom (4 kartu), desktop 4 kolom (8 kartu); geser per kolom. */}
+            <Carousel items={SERVICE_PAIRS} renderItem={ServicePair} width="w-1/2 md:w-1/4" card="[--card:50%] md:[--card:25%]" label="Layanan" /></div>
           <p className="mt-6 text-center text-gray-300">Tugasmu tidak ada di daftar? Tanya aja dulu, gratis.</p>
         </div>
       </section>
