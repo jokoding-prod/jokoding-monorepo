@@ -270,41 +270,42 @@ const JokiAdLanding = () => {
 
           {/* Kartu pratinjau chat WhatsApp: memberi gambaran langsung alur konsultasi sebelum klik CTA */}
           <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-            <div className="rounded-3xl border border-gray-700/80 bg-gray-800/80 p-5">
-              <div className="flex items-center justify-between border-b border-gray-700/80 pb-4">
+            {/* Gaya WhatsApp terang (cocok dengan hero putih): header putih, latar chat krem, bubble hijau muda & putih. */}
+            <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+              <div className="flex items-center justify-between gap-3 border-b border-gray-200 px-5 py-4">
                 <div className="flex items-center gap-3">
                   <img
                     src="/icon-192.png"
                     alt=""
                     width="40"
                     height="40"
-                    className="h-10 w-10 rounded-full border border-gray-700 bg-gray-900 object-cover"
+                    className="h-10 w-10 rounded-full border border-gray-200 bg-white object-cover"
                   />
                   <div className="text-left">
-                    <p className="text-sm font-semibold text-white">Jokoding</p>
-                    <p className="flex items-center gap-2 text-xs text-gray-300">
-                      <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
+                    <p className="text-sm font-semibold text-gray-900">Jokoding</p>
+                    <p className="flex items-center gap-2 text-xs text-gray-500">
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
                       Konsultasi &amp; cek harga
                     </p>
                   </div>
                 </div>
-                <span className="shrink-0 whitespace-nowrap rounded-full bg-gray-900/90 px-2.5 py-1 text-xs font-medium text-gray-300">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
                   Contoh chat
                 </span>
               </div>
 
-              <div className="mt-4 space-y-3 text-left text-sm">
-                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-emerald-600/25 px-4 py-2 text-gray-100 ring-1 ring-emerald-500/30">
+              <div className="space-y-3 bg-[#efeae2] px-5 py-5 text-left text-sm">
+                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#d9fdd3] px-4 py-2 text-gray-900 shadow-sm">
                   Halo kak, tugas web Laravel deadline besok malam bisa dibantu?
-                  <span className="mt-1 flex items-center justify-end gap-1 text-xs text-gray-400">23.14 <Ticks /></span>
+                  <span className="mt-1 flex items-center justify-end gap-1 text-xs text-gray-500">23.14 <Ticks className="text-sky-500" /></span>
                 </div>
-                <div className="mr-auto max-w-[88%] rounded-2xl rounded-tl-sm bg-gray-900/90 px-4 py-2 text-gray-200 ring-1 ring-gray-700/80">
+                <div className="mr-auto max-w-[88%] rounded-2xl rounded-tl-sm bg-white px-4 py-2 text-gray-900 shadow-sm">
                   Bisa! Kirim aja detail tugas &amp; deadline-nya, nanti langsung kami kirim estimasi harga.
-                  <span className="mt-1 block text-right text-xs text-gray-400">23.15</span>
+                  <span className="mt-1 block text-right text-xs text-gray-500">23.15</span>
                 </div>
               </div>
 
-              <p className="mt-4 border-t border-gray-700/80 pt-4 text-xs text-gray-300">Konsultasi gratis, tanpa wajib order</p>
+              <p className="border-t border-gray-200 px-5 py-4 text-xs text-gray-600">Konsultasi gratis, tanpa wajib order</p>
             </div>
           </div>
         </div>
@@ -387,14 +388,14 @@ const JokiAdLanding = () => {
         <WaButton className="mt-8" />
       </section>
       {/* pb-32: ruang untuk bar WA yang menempel di bawah layar */}
-      <footer className="bg-gray-900 px-4 pb-32 text-center">
+      <footer className="bg-gray-900 px-4 pb-40 text-center md:pb-32">
         <p className="text-xs text-gray-400">© {new Date().getFullYear()} Jokoding · Semarang</p>
       </footer>
 
       {/* Tombol WA menempel di bawah layar (HP & desktop) */}
       <div id="lp-sticky" className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-800 bg-gray-900/95 px-4 py-3 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
-          <div className="hidden text-left md:block">
+        <div className="mx-auto flex max-w-5xl flex-col items-stretch gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
+          <div className="text-center md:text-left">
             <p className="text-sm font-semibold text-white">Butuh bantuan tugas coding?</p>
             <p className="text-xs text-gray-400">Konsultasi &amp; cek harga gratis via WhatsApp</p>
           </div>
