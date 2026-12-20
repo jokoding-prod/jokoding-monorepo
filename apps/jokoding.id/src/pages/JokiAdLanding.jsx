@@ -52,7 +52,7 @@ const WaButton = ({ label = CTA_LABEL, className = '' }) => {
 const Ticks = ({ className = 'text-emerald-400' }) => <CheckCheck size={16} strokeWidth={1.5} aria-hidden="true" className={`shrink-0 ${className}`} />;
 
 const BENEFITS = [
-  { title: 'Deadline mepet? Gas', desc: 'Tugas kecil bisa selesai di hari yang sama. Timeline jelas sejak awal.' },
+  { title: 'Dikerjakan sama yang ahli', desc: 'Tugasmu dipegang orang yang paham bidangnya, dari web, aplikasi, IoT, sampai machine learning.' },
   { title: 'Privasi aman', desc: 'Identitas dan file tugasmu tidak kami sebar ke siapa pun.' },
   { title: 'Support sampai jalan', desc: 'Dibantu install dan revisi sampai program jalan di laptopmu.' },
   { title: 'Siap ditanya dosen', desc: 'Dapat source code, dokumentasi, dan sesi penjelasan.' },
