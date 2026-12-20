@@ -16,6 +16,10 @@ import testi4 from '../assets/testimoni/testi4.webp';
 import testi5 from '../assets/testimoni/testi5.webp';
 import testi6 from '../assets/testimoni/testi6.webp';
 import testi7 from '../assets/testimoni/testi7.webp';
+import pBloomify from '../assets/portfolio/bloomify.webp';
+import pAyam from '../assets/portfolio/ayam.webp';
+import pTrash from '../assets/portfolio/trashbin.webp';
+import pHoax from '../assets/portfolio/hoax.webp';
 import project1 from '../assets/portfolio/project1.webp';
 import project2 from '../assets/portfolio/project2.webp';
 import project3 from '../assets/portfolio/project3.webp';
@@ -124,6 +128,10 @@ const ServiceCard = (label) => {
 
 // Foto hasil kerja, sama dengan bagian Portofolio di beranda.
 const PORTFOLIO = [
+  { image: pBloomify, title: 'Bloomify', type: 'Toko Online' },
+  { image: pAyam, title: 'Ayam Mbak Rina', type: 'Landing Page' },
+  { image: pTrash, title: 'Smart Trash Bin', type: 'IoT' },
+  { image: pHoax, title: 'Hoax Checker', type: 'Bot Telegram AI' },
   { image: project1, title: 'Tomato Ripeness Classifier', type: 'Computer Vision' },
   { image: project2, title: 'Website Jual Beli Gas LPG', type: 'Website' },
   { image: project3, title: 'Website Jual Beli Kebaya', type: 'Website' },
