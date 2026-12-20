@@ -9,6 +9,10 @@ import {
 } from 'lucide-react';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { JOKI_AD } from '../landing/jokiAd';
+import testi1 from '../assets/testimoni/testi1.webp';
+import testi2 from '../assets/testimoni/testi2.webp';
+import testi3 from '../assets/testimoni/testi3.webp';
+import testi4 from '../assets/testimoni/testi4.webp';
 import project1 from '../assets/portfolio/project1.webp';
 import project2 from '../assets/portfolio/project2.webp';
 import project3 from '../assets/portfolio/project3.webp';
@@ -133,6 +137,18 @@ const PortfolioSlide = ({ image, title, type }) => (
       <span className="shrink-0 text-xs text-gray-400">{type}</span>
     </figcaption>
   </figure>
+);
+
+// Screenshot chat WhatsApp asli; nama, nomor, dan foto pelanggan sudah dipotong/diburamkan.
+const TESTIMONI = [
+  { image: testi1, alt: 'Chat pelanggan: makasih atas bantuannya, i get 1st place' },
+  { image: testi2, alt: 'Chat pelanggan web game: terima kasih atas laporan progresnya' },
+  { image: testi3, alt: 'Chat pelanggan MATLAB OTFS: sipp kak mantap, bener seperti itu' },
+  { image: testi4, alt: 'Chat pelanggan IoT penyiram tanaman: update progres alat' },
+];
+
+const TestiSlide = ({ image, alt }) => (
+  <img src={image} alt={alt} loading="lazy" width="642" height="1110" className="h-auto w-full rounded-2xl border border-gray-200 bg-gray-900" />
 );
 
 const Faq = ({ q, a }) => {
@@ -268,14 +284,10 @@ const JokiAdLanding = () => {
       {/* TESTIMONI */}
       <section id="lp-testimoni" className="px-4 py-16">
         <h2 className="text-center text-3xl font-bold text-gray-900">Kata mereka</h2>
-        <div className="mx-auto mt-8 grid max-w-5xl gap-4 md:grid-cols-3">
-          {JOKI_AD.testimonials.map((t) => (
-            <figure key={t.name} className="rounded-2xl border border-gray-200 bg-white p-6">
-              <blockquote className="text-gray-700">“{t.text}”</blockquote>
-              <figcaption className="mt-4 text-sm"><span className="font-semibold text-gray-900">{t.name}</span> <span className="text-gray-500">· {t.role}</span></figcaption>
-            </figure>
-          ))}
-        </div>
+        <p className="mt-2 text-center text-gray-600">Screenshot chat asli dengan pelanggan, identitas disamarkan</p>
+        <div className="mx-auto mt-8 max-w-5xl"><div className="-mx-2">
+          <Carousel items={TESTIMONI} renderItem={TestiSlide} width="w-4/5 sm:w-1/2 lg:w-1/3" card="[--card:80%] sm:[--card:50%] lg:[--card:33.3333%]" interval={3500} label="Testimoni" />
+        </div></div>
       </section>
 
       {/* CARA ORDER */}
