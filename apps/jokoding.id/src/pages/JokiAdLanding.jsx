@@ -157,6 +157,12 @@ const TESTI_BUBBLE = [
   { image: testi7, alt: 'Chat pelanggan: aku dah selesai, tinggal nunggu wisuda' },
 ];
 
+const BubbleSlide = ({ image, alt }) => (
+  <div className="flex h-full items-center rounded-2xl bg-gray-900 p-3">
+    <img src={image} alt={alt} loading="lazy" className="h-auto w-full rounded-xl" />
+  </div>
+);
+
 const TestiSlide = ({ image, alt }) => (
   <img src={image} alt={alt} loading="lazy" width="642" height="1110" className="h-auto w-full rounded-2xl border border-gray-200 bg-gray-900" />
 );
@@ -298,13 +304,9 @@ const JokiAdLanding = () => {
         <div className="mx-auto mt-8 max-w-5xl"><div className="-mx-2">
           <Carousel items={TESTIMONI} renderItem={TestiSlide} width="w-4/5 sm:w-1/2 lg:w-1/3" card="[--card:80%] sm:[--card:50%] lg:[--card:33.3333%]" interval={3500} label="Testimoni" />
         </div></div>
-        <div className="mx-auto mt-6 grid max-w-5xl items-center gap-4 md:grid-cols-3">
-          {TESTI_BUBBLE.map(({ image, alt }) => (
-            <div key={alt} className="flex h-full items-center rounded-2xl bg-gray-900 p-3">
-              <img src={image} alt={alt} loading="lazy" className="h-auto w-full rounded-xl" />
-            </div>
-          ))}
-        </div>
+        <div className="mx-auto mt-6 max-w-5xl"><div className="-mx-2">
+          <Carousel items={TESTI_BUBBLE} renderItem={BubbleSlide} width="w-full md:w-1/2" card="[--card:100%] md:[--card:50%]" interval={3000} label="Testimoni singkat" />
+        </div></div>
       </section>
 
       {/* CARA ORDER */}
