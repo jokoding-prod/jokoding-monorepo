@@ -112,14 +112,15 @@ const Carousel = ({ items, renderItem, width, card, interval = 2500, label, arro
     setIndex(items.length);
     requestAnimationFrame(() => requestAnimationFrame(() => { setAnimate(true); setIndex(items.length - 1); }));
   };
-  const arrowCls = 'absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-gray-900 shadow-md ring-1 ring-gray-200 transition-colors hover:bg-gray-100';
+  // Panah di ruang kosong kiri/kanan (padding), tidak menutupi kartu.
+  const arrowCls = 'absolute top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-gray-300 text-gray-600 transition-colors hover:border-gray-400 hover:bg-white hover:text-gray-900';
 
   return (
     <div
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
-      className={`relative ${card}`}
+      className={`relative ${arrows ? 'px-12' : ''} ${card}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -127,11 +128,11 @@ const Carousel = ({ items, renderItem, width, card, interval = 2500, label, arro
     >
       {arrows && (
         <>
-          <button type="button" onClick={prev} aria-label="Sebelumnya" className={`${arrowCls} left-0 md:-left-4`}>
-            <ChevronLeft size={20} strokeWidth={2} aria-hidden="true" />
+          <button type="button" onClick={prev} aria-label="Sebelumnya" className={`${arrowCls} left-0`}>
+            <ChevronLeft size={18} strokeWidth={1.5} aria-hidden="true" />
           </button>
-          <button type="button" onClick={next} aria-label="Berikutnya" className={`${arrowCls} right-0 md:-right-4`}>
-            <ChevronRight size={20} strokeWidth={2} aria-hidden="true" />
+          <button type="button" onClick={next} aria-label="Berikutnya" className={`${arrowCls} right-0`}>
+            <ChevronRight size={18} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </>
       )}
