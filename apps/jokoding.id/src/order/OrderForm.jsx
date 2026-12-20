@@ -4,17 +4,17 @@ import { waLink } from '@jokoding/config';
 import { buildOrderMessage } from './buildOrderMessage';
 import { trackLead } from '../lib/metaPixel';
 
-// Sama dengan judul di section Services.
-const JENIS = ['Web Development', 'Mobile Apps', 'Internet of Things', 'AI & Deep Learning', 'Backend & API', 'Network & Server', 'Lainnya'];
+const TIPE = ['Tugas', 'Skripsi', 'Bisnis', 'Lainnya'];
+const JENIS = ['Web Development', 'Mobile Apps', 'Internet of Things', 'MATLAB', 'AI / Machine Learning', 'Jaringan', 'Lainnya'];
 const DEADLINE = ['< 3 hari', '3–7 hari', '1–2 minggu', '> 2 minggu', 'Fleksibel'];
 const BUDGET = ['< 200rb', '200–500rb', '500rb–1jt', '1–3jt', '> 3jt', 'Belum tahu'];
 
 // Untuk yang memilih "Lewati, langsung chat".
 const SKIP_MESSAGE = 'Halo kak, saya mau order/konsultasi joki koding.\n\nJenis Project:\nPenjelasan Project:\n\nMohon informasinya, terima kasih!';
 
-const EMPTY = { nama: '', jenis: '', deadline: '', budget: '', detail: '' };
+const EMPTY = { nama: '', tipe: '', jenis: '', deadline: '', budget: '', detail: '' };
 
-const OrderForm = ({ isOpen, onClose }) => {
+const OrderForm = ({ isOpen, onClose, source = 'order_form', fromAd = false, skipMessage = SKIP_MESSAGE }) => {
   const dialogRef = useRef(null);
   const [data, setData] = useState(EMPTY);
 
@@ -30,8 +30,8 @@ const OrderForm = ({ isOpen, onClose }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    trackLead('order_form');
-    window.open(waLink(buildOrderMessage(data)), '_blank');
+    trackLead(source);
+    window.open(waLink(buildOrderMessage(data, { fromAd })), '_blank');
     onClose();
   };
 
@@ -42,14 +42,13 @@ const OrderForm = ({ isOpen, onClose }) => {
       onClose={onClose}
       // Klik di area gelap di luar kartu menutup pop-up.
       onClick={(e) => e.target === dialogRef.current && onClose()}
-      aria-labelledby="order-form-title"
+      aria-label="Form order"
       className="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] rounded-2xl bg-white p-0 shadow-2xl backdrop:bg-gray-950/70 backdrop:backdrop-blur-sm"
     >
       <form onSubmit={handleSubmit} className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4 mb-6">
           <div>
-            <h2 id="order-form-title" className="text-2xl font-bold text-gray-900">Form Order Singkat</h2>
-            <p className="text-sm text-gray-500 mt-1">Isi sebentar, lalu lanjut chat WhatsApp dengan pesan yang sudah rapi.</p>
+            <p className="text-sm text-gray-500">Isi sebentar, lalu lanjut chat WhatsApp dengan pesan yang sudah rapi.</p>
           </div>
           <button
             type="button"
@@ -76,6 +75,7 @@ const OrderForm = ({ isOpen, onClose }) => {
           </label>
 
           <ChipGroup label="Jenis Project" name="jenis" options={JENIS} value={data.jenis} onChange={set('jenis')} required />
+          <ChipGroup label="Tipe Project" name="tipe" options={TIPE} value={data.tipe} onChange={set('tipe')} />
           <ChipGroup label="Deadline" name="deadline" options={DEADLINE} value={data.deadline} onChange={set('deadline')} />
           <ChipGroup label="Budget" name="budget" options={BUDGET} value={data.budget} onChange={set('budget')} />
 
@@ -99,7 +99,7 @@ const OrderForm = ({ isOpen, onClose }) => {
         </button>
 
         <a
-          href={waLink(SKIP_MESSAGE)}
+          href={waLink(skipMessage)}
           target="_blank"
           rel="noopener noreferrer"
           onClick={onClose}

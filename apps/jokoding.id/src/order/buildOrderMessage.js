@@ -1,12 +1,14 @@
 // Menyusun isian Form Order Singkat menjadi teks pesan WhatsApp.
-export const buildOrderMessage = ({ nama, jenis, deadline, budget, detail }) => {
+// fromAd: dibuka dari landing page iklan, supaya chat dari iklan mudah dikenali di WhatsApp.
+export const buildOrderMessage = ({ nama, tipe, jenis, deadline, budget, detail }, { fromAd = false } = {}) => {
   const value = (v) => v?.trim() || '-';
 
   return [
-    'Halo kak, saya mau order joki koding.',
+    fromAd ? 'Halo kak, saya lihat iklan dan mau order joki koding.' : 'Halo kak, saya mau order joki koding.',
     '',
     `Nama: ${value(nama)}`,
     `Jenis Project: ${value(jenis)}`,
+    `Tipe Project: ${value(tipe)}`,
     `Deadline: ${value(deadline)}`,
     `Budget: ${value(budget)}`,
     `Detail: ${value(detail)}`,
