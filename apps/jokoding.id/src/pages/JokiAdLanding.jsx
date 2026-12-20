@@ -7,7 +7,7 @@ import {
   MessageCircle, ChevronDown, CheckCheck,
 } from 'lucide-react';
 import {
-  SiLaravel, SiAndroid, SiArduino, SiTensorflow, SiOpencv, SiPandas, SiPhp, SiCisco, SiLatex, SiStackoverflow,
+  SiLaravel, SiAndroid, SiArduino, SiTensorflow, SiPandas, SiPhp, SiCisco, SiLatex, SiStackoverflow,
 } from 'react-icons/si';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { JOKI_AD } from '../landing/jokiAd';
@@ -65,10 +65,24 @@ const STEPS = [
   'Terima hasil, cek, lalu lunasi. Revisi dibantu',
 ];
 
+// Logo OpenCV berwarna (tiga cincin merah/hijau/biru); versi Simple Icons hanya satu warna.
+const OpenCvLogo = ({ size = 26 }) => {
+  const ring = (cx, cy, color, rot) => (
+    <circle cx={cx} cy={cy} r="17" fill="none" stroke={color} strokeWidth="12" strokeDasharray="89 18" transform={`rotate(${rot} ${cx} ${cy})`} />
+  );
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+      {ring(50, 25, '#FF0000', 120)}
+      {ring(26, 69, '#00C800', 345)}
+      {ring(74, 69, '#0050FF', 300)}
+    </svg>
+  );
+};
+
 // Logo teknologi per layanan (Simple Icons), dengan warna merek masing-masing.
 const SERVICE_ICONS = {
   Website: [SiLaravel, '#FF2D20'], 'Aplikasi Android': [SiAndroid, '#34A853'], 'IoT & Arduino': [SiArduino, '#00878F'],
-  'Machine Learning': [SiTensorflow, '#FF6F00'], 'Computer Vision': [SiOpencv, '#5C3EE8'], 'Analisis Data': [SiPandas, '#150458'],
+  'Machine Learning': [SiTensorflow, '#FF6F00'], 'Computer Vision': [OpenCvLogo, null], 'Analisis Data': [SiPandas, '#150458'],
   SPK: [SiPhp, '#777BB4'], Jaringan: [SiCisco, '#1BA0D7'], Skripsi: [SiLatex, '#008080'], 'Fix Error': [SiStackoverflow, '#F58025'],
 };
 
