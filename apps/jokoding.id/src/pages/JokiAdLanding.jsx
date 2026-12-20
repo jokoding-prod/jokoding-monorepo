@@ -113,14 +113,14 @@ const Carousel = ({ items, renderItem, width, card, interval = 2500, label, arro
     requestAnimationFrame(() => requestAnimationFrame(() => { setAnimate(true); setIndex(items.length - 1); }));
   };
   // Panah di ruang kosong kiri/kanan (padding), tidak menutupi kartu.
-  const arrowCls = 'absolute top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-gray-300 text-gray-600 transition-colors hover:border-gray-400 hover:bg-white hover:text-gray-900';
+  const arrowCls = 'absolute top-1/2 flex h-11 w-8 -translate-y-1/2 cursor-pointer items-center justify-center text-gray-700 transition-colors hover:text-gray-900';
 
   return (
     <div
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
-      className={`relative ${arrows ? 'px-12' : ''} ${card}`}
+      className={`relative ${arrows ? 'px-8' : ''} ${card}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -129,10 +129,10 @@ const Carousel = ({ items, renderItem, width, card, interval = 2500, label, arro
       {arrows && (
         <>
           <button type="button" onClick={prev} aria-label="Sebelumnya" className={`${arrowCls} left-0`}>
-            <ChevronLeft size={18} strokeWidth={1.5} aria-hidden="true" />
+            <ChevronLeft size={28} strokeWidth={3} aria-hidden="true" />
           </button>
           <button type="button" onClick={next} aria-label="Berikutnya" className={`${arrowCls} right-0`}>
-            <ChevronRight size={18} strokeWidth={1.5} aria-hidden="true" />
+            <ChevronRight size={28} strokeWidth={3} aria-hidden="true" />
           </button>
         </>
       )}
@@ -352,7 +352,7 @@ const JokiAdLanding = () => {
       <section id="lp-testimoni" className="px-4 py-16">
         <h2 className="text-center text-3xl font-bold text-gray-900">Kata mereka</h2>
         <p className="mt-2 text-center text-gray-600">Testimoni asli dari client, dijamin hasilnya bikin puas!</p>
-        <div className="mx-auto mt-8 max-w-5xl"><div className="-mx-2">
+        <div className="-mx-1 mt-8 max-w-6xl sm:mx-auto"><div className="-mx-2">
           <Carousel items={TESTIMONI} renderItem={TestiSlide} width="w-full sm:w-1/2 lg:w-1/3" card="[--card:100%] sm:[--card:50%] lg:[--card:33.3333%]" interval={3500} label="Testimoni" arrows />
         </div></div>
       </section>
