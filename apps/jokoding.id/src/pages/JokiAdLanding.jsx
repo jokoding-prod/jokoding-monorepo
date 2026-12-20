@@ -270,26 +270,26 @@ const JokiAdLanding = () => {
 
           {/* Kartu pratinjau chat WhatsApp: memberi gambaran langsung alur konsultasi sebelum klik CTA */}
           <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-            {/* Gaya WhatsApp terang (cocok dengan hero putih): header putih, latar chat krem, bubble hijau muda & putih. */}
-            <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
-              <div className="flex items-center justify-between gap-3 border-b border-gray-200 px-5 py-4">
+            {/* Header & footer navy (sama dengan section gelap), latar chat krem, bubble hijau muda & putih ala WhatsApp. */}
+            <div className="overflow-hidden rounded-3xl bg-gray-900 shadow-sm">
+              <div className="flex items-center justify-between gap-3 px-5 py-4">
                 <div className="flex items-center gap-3">
                   <img
                     src="/icon-192.png"
                     alt=""
                     width="40"
                     height="40"
-                    className="h-10 w-10 rounded-full border border-gray-200 bg-white object-cover"
+                    className="h-10 w-10 rounded-full border border-gray-700 bg-white object-cover"
                   />
                   <div className="text-left">
-                    <p className="text-sm font-semibold text-gray-900">Jokoding</p>
-                    <p className="flex items-center gap-2 text-xs text-gray-500">
-                      <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+                    <p className="text-sm font-semibold text-white">Jokoding</p>
+                    <p className="flex items-center gap-2 text-xs text-gray-300">
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
                       Konsultasi &amp; cek harga
                     </p>
                   </div>
                 </div>
-                <span className="shrink-0 whitespace-nowrap rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-gray-800 px-2.5 py-1 text-xs font-medium text-gray-300">
                   Contoh chat
                 </span>
               </div>
@@ -305,7 +305,7 @@ const JokiAdLanding = () => {
                 </div>
               </div>
 
-              <p className="border-t border-gray-200 px-5 py-4 text-xs text-gray-600">Konsultasi gratis, tanpa wajib order</p>
+              <p className="px-5 py-4 text-xs text-gray-300">Konsultasi gratis, tanpa wajib order</p>
             </div>
           </div>
         </div>
