@@ -5,8 +5,10 @@ import { useEffect, useId, useState } from 'react';
 import { useOrderForm } from '../order/OrderFormProvider';
 import {
   MessageCircle, ChevronDown, CheckCheck,
-  Globe, Smartphone, Cpu, Brain, ScanEye, ChartColumn, Scale, Network, GraduationCap, Bug,
 } from 'lucide-react';
+import {
+  SiLaravel, SiAndroid, SiArduino, SiTensorflow, SiOpencv, SiPandas, SiPhp, SiCisco, SiLatex, SiStackoverflow,
+} from 'react-icons/si';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { JOKI_AD } from '../landing/jokiAd';
 import testi1 from '../assets/testimoni/testi1.webp';
@@ -63,11 +65,11 @@ const STEPS = [
   'Terima hasil, cek, lalu lunasi. Revisi dibantu',
 ];
 
-// Ikon per layanan, urut sesuai JOKI_AD.services.
+// Logo teknologi per layanan (Simple Icons), dengan warna merek masing-masing.
 const SERVICE_ICONS = {
-  Website: Globe, 'Aplikasi Android': Smartphone, 'IoT & Arduino': Cpu, 'Machine Learning': Brain,
-  'Computer Vision': ScanEye, 'Analisis Data': ChartColumn, SPK: Scale, Jaringan: Network,
-  Skripsi: GraduationCap, 'Fix Error': Bug,
+  Website: [SiLaravel, '#FF2D20'], 'Aplikasi Android': [SiAndroid, '#34A853'], 'IoT & Arduino': [SiArduino, '#00878F'],
+  'Machine Learning': [SiTensorflow, '#FF6F00'], 'Computer Vision': [SiOpencv, '#5C3EE8'], 'Analisis Data': [SiPandas, '#150458'],
+  SPK: [SiPhp, '#777BB4'], Jaringan: [SiCisco, '#1BA0D7'], Skripsi: [SiLatex, '#008080'], 'Fix Error': [SiStackoverflow, '#F58025'],
 };
 
 // Carousel berulang: geser satu kartu tiap `interval` ms. Daftar digandakan; saat sampai salinan
@@ -115,11 +117,11 @@ const Carousel = ({ items, renderItem, width, card, interval = 2500, label }) =>
 };
 
 const ServiceCard = (label) => {
-  const Icon = SERVICE_ICONS[label] || Globe;
+  const [Icon, color] = SERVICE_ICONS[label];
   return (
     <div className="flex h-full flex-col items-center gap-3 rounded-2xl border border-gray-700 bg-gray-800/60 px-4 py-6 text-center">
-      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
-        <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
+      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white">
+        <Icon size={26} color={color} aria-hidden="true" />
       </span>
       <span className="text-sm font-semibold text-white sm:text-base">{label}</span>
     </div>
