@@ -157,8 +157,9 @@ const TESTI_BUBBLE = [
   { image: testi7, alt: 'Chat pelanggan: aku dah selesai, tinggal nunggu wisuda' },
 ];
 
+// Di HP tinggi kartu mengikuti isi (tanpa ruang kosong); di desktop disamakan karena berdampingan.
 const BubbleSlide = ({ image, alt }) => (
-  <div className="flex h-full items-center rounded-2xl bg-gray-900 p-3">
+  <div className="flex items-center md:h-full rounded-2xl bg-gray-900 p-3">
     <img src={image} alt={alt} loading="lazy" className="h-auto w-full rounded-xl" />
   </div>
 );
