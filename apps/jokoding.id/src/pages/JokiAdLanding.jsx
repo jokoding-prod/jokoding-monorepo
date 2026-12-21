@@ -173,8 +173,8 @@ const ServicePair = (pair) => (
 
 // Foto hasil kerja, sama dengan bagian Portofolio di beranda.
 const PORTFOLIO = [
-  { image: pBloomify, title: 'Bloomify', type: 'Toko Online' },
-  { image: pAyam, title: 'Ayam Mbak Rina', type: 'Landing Page' },
+  { image: pBloomify, title: 'Website Toko Bunga Online', type: 'Toko Online' },
+  { image: pAyam, title: 'Landing Page Warung Ayam', type: 'Landing Page' },
   { image: pTrash, title: 'Smart Trash Bin', type: 'IoT' },
   { image: pHoax, title: 'Hoax Checker', type: 'Bot Telegram AI' },
   { image: project1, title: 'Tomato Ripeness Classifier', type: 'Computer Vision' },
