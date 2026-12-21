@@ -395,7 +395,7 @@ const JokiAdLanding = () => {
       {/* Tombol WA menempel di bawah layar (HP & desktop) */}
       <div id="lp-sticky" className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-800 bg-gray-900/95 px-4 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
-          <p className="text-sm font-semibold text-white md:text-base">Butuh bantuan tugas?</p>
+          <p className="max-w-[10rem] text-sm font-semibold leading-snug text-white md:max-w-none md:text-base">Butuh bantuan tugas coding?</p>
           <WaButton label="Chat WA" className="shrink-0 px-5" />
         </div>
       </div>
