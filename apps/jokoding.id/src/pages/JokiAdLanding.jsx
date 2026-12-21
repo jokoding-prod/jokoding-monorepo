@@ -165,7 +165,7 @@ const ServiceCard = (label) => {
   );
 };
 
-// Layanan dikelompokkan per 2 (satu kolom berisi 2 kartu) untuk grid 2x2 di HP.
+// Layanan dikelompokkan per 2 (satu kolom berisi 2 kartu) supaya tampil 2 baris.
 const SERVICE_PAIRS = JOKI_AD.services.reduce((acc, label, i) => (i % 2 ? acc[acc.length - 1].push(label) : acc.push([label]), acc), []);
 const ServicePair = (pair) => (
   <div className="flex h-full flex-col gap-4">{pair.map((label) => <div key={label} className="flex-1">{ServiceCard(label)}</div>)}</div>
@@ -173,8 +173,8 @@ const ServicePair = (pair) => (
 
 // Foto hasil kerja, sama dengan bagian Portofolio di beranda.
 const PORTFOLIO = [
-  { image: pBloomify, title: 'Bloomify', type: 'Toko Online' },
-  { image: pAyam, title: 'Ayam Mbak Rina', type: 'Landing Page' },
+  { image: pBloomify, title: 'Website Toko Bunga Online', type: 'Toko Online' },
+  { image: pAyam, title: 'Landing Page Warung Ayam', type: 'Landing Page' },
   { image: pTrash, title: 'Smart Trash Bin', type: 'IoT' },
   { image: pHoax, title: 'Hoax Checker', type: 'Bot Telegram AI' },
   { image: project1, title: 'Tomato Ripeness Classifier', type: 'Computer Vision' },
@@ -270,15 +270,16 @@ const JokiAdLanding = () => {
 
           {/* Kartu pratinjau chat WhatsApp: memberi gambaran langsung alur konsultasi sebelum klik CTA */}
           <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-            <div className="rounded-3xl border border-gray-700/80 bg-gray-800/80 p-5">
-              <div className="flex items-center justify-between border-b border-gray-700/80 pb-4">
+            {/* Header & footer navy (sama dengan section gelap), latar chat krem, bubble hijau muda & putih ala WhatsApp. */}
+            <div className="overflow-hidden rounded-3xl bg-gray-900 shadow-sm">
+              <div className="flex items-center justify-between gap-3 px-5 py-4">
                 <div className="flex items-center gap-3">
                   <img
                     src="/icon-192.png"
                     alt=""
                     width="40"
                     height="40"
-                    className="h-10 w-10 rounded-full border border-gray-700 bg-gray-900 object-cover"
+                    className="h-10 w-10 rounded-full border border-gray-700 bg-white object-cover"
                   />
                   <div className="text-left">
                     <p className="text-sm font-semibold text-white">Jokoding</p>
@@ -288,23 +289,23 @@ const JokiAdLanding = () => {
                     </p>
                   </div>
                 </div>
-                <span className="shrink-0 whitespace-nowrap rounded-full bg-gray-900/90 px-2.5 py-1 text-xs font-medium text-gray-300">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-gray-800 px-2.5 py-1 text-xs font-medium text-gray-300">
                   Contoh chat
                 </span>
               </div>
 
-              <div className="mt-4 space-y-3 text-left text-sm">
-                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-emerald-600/25 px-4 py-2 text-gray-100 ring-1 ring-emerald-500/30">
+              <div className="space-y-3 bg-[#efeae2] px-5 py-5 text-left text-sm">
+                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#d9fdd3] px-4 py-2 text-gray-900 shadow-sm">
                   Halo kak, tugas web Laravel deadline besok malam bisa dibantu?
-                  <span className="mt-1 flex items-center justify-end gap-1 text-xs text-gray-400">23.14 <Ticks /></span>
+                  <span className="mt-1 flex items-center justify-end gap-1 text-xs text-gray-500">23.14 <Ticks className="text-sky-500" /></span>
                 </div>
-                <div className="mr-auto max-w-[88%] rounded-2xl rounded-tl-sm bg-gray-900/90 px-4 py-2 text-gray-200 ring-1 ring-gray-700/80">
+                <div className="mr-auto max-w-[88%] rounded-2xl rounded-tl-sm bg-white px-4 py-2 text-gray-900 shadow-sm">
                   Bisa! Kirim aja detail tugas &amp; deadline-nya, nanti langsung kami kirim estimasi harga.
-                  <span className="mt-1 block text-right text-xs text-gray-400">23.15</span>
+                  <span className="mt-1 block text-right text-xs text-gray-500">23.15</span>
                 </div>
               </div>
 
-              <p className="mt-4 border-t border-gray-700/80 pt-4 text-xs text-gray-300">Konsultasi gratis, tanpa wajib order</p>
+              <p className="px-5 py-4 text-xs text-gray-300">Konsultasi gratis, tanpa wajib order</p>
             </div>
           </div>
         </div>
@@ -314,13 +315,8 @@ const JokiAdLanding = () => {
       <section id="lp-layanan" className="bg-gray-900 px-4 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-center text-3xl font-bold text-white">Bisa bantu tugas apa aja?</h2>
-          <div className="-mx-2 mt-8">{/* HP: grid 2x2 (4 kartu terlihat), geser per kolom. Desktop: 1 baris 4 kartu. */}
-            <div className="md:hidden">
-              <Carousel items={SERVICE_PAIRS} renderItem={ServicePair} width="w-1/2" card="[--card:50%]" label="Layanan" />
-            </div>
-            <div className="hidden md:block">
-              <Carousel items={JOKI_AD.services} renderItem={ServiceCard} width="w-1/4" card="[--card:25%]" label="Layanan" />
-            </div></div>
+          <div className="-mx-2 mt-8">{/* 2 baris: HP 2 kolom (4 kartu), desktop 4 kolom (8 kartu); geser per kolom. */}
+            <Carousel items={SERVICE_PAIRS} renderItem={ServicePair} width="w-1/2 md:w-1/4" card="[--card:50%] md:[--card:25%]" label="Layanan" /></div>
           <p className="mt-6 text-center text-gray-300">Tugasmu tidak ada di daftar? Tanya aja dulu, gratis.</p>
         </div>
       </section>
@@ -392,18 +388,15 @@ const JokiAdLanding = () => {
         <WaButton className="mt-8" />
       </section>
       {/* pb-32: ruang untuk bar WA yang menempel di bawah layar */}
-      <footer className="bg-gray-900 px-4 pb-32 text-center">
+      <footer className="bg-gray-900 px-4 pb-28 text-center md:pb-24">
         <p className="text-xs text-gray-400">© {new Date().getFullYear()} Jokoding · Semarang</p>
       </footer>
 
       {/* Tombol WA menempel di bawah layar (HP & desktop) */}
       <div id="lp-sticky" className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-800 bg-gray-900/95 px-4 py-3 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
-          <div className="hidden text-left md:block">
-            <p className="text-sm font-semibold text-white">Butuh bantuan tugas coding?</p>
-            <p className="text-xs text-gray-400">Konsultasi &amp; cek harga gratis via WhatsApp</p>
-          </div>
-          <WaButton className="w-full md:w-auto" />
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
+          <p className="text-sm font-semibold leading-snug text-white md:text-base">Butuh bantuan <br className="md:hidden" />tugas coding?</p>
+          <WaButton label="Chat WA" className="shrink-0 px-5" />
         </div>
       </div>
     </main>
