@@ -229,6 +229,16 @@ const Faq = ({ q, a }) => {
 const JokiAdLanding = () => {
   useDocumentTitle(JOKI_AD.title);
 
+  // Bar WA bawah disembunyikan begitu bagian CTA akhir (yang punya tombol WA sendiri) terlihat.
+  const [hideSticky, setHideSticky] = useState(false);
+  useEffect(() => {
+    const el = document.getElementById('lp-cta');
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(([e]) => setHideSticky(e.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <main className="bg-[#f7f7f2]">
       {/* HERO */}
@@ -385,16 +395,26 @@ const JokiAdLanding = () => {
         </ul>
         <WaButton className="mt-8" />
       </section>
-      {/* pb-32: ruang untuk bar WA yang menempel di bawah layar */}
-      <footer className="bg-gray-900 px-4 pb-28 text-center md:pb-24">
+      <footer className="bg-gray-900 px-4 pb-8 text-center">
         <p className="text-xs text-gray-400">© {new Date().getFullYear()} Jokoding · Semarang</p>
       </footer>
 
       {/* Tombol WA menempel di bawah layar (HP & desktop) */}
-      <div id="lp-sticky" className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-800 bg-gray-900/95 px-4 py-3 backdrop-blur">
+      <div
+        id="lp-sticky"
+        aria-hidden={hideSticky || undefined}
+        inert={hideSticky ? '' : undefined}
+        className={`fixed inset-x-0 bottom-0 z-50 border-t border-gray-800 bg-gray-900/95 px-4 py-3 backdrop-blur transition-[translate] duration-300 motion-reduce:transition-none ${hideSticky ? 'translate-y-full' : ''}`}
+      >
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
-          <p className="text-sm font-semibold leading-snug text-white md:text-base">Butuh bantuan <br className="md:hidden" />tugas coding?</p>
-          <WaButton label="Chat WA" className="shrink-0 px-5" />
+          <div>
+            <p className="text-sm font-semibold leading-snug text-white md:text-base">Butuh bantuan <br className="md:hidden" />tugas coding?</p>
+            <p className="hidden text-sm text-gray-400 md:block">Konsultasi &amp; cek harga gratis via WhatsApp</p>
+          </div>
+          <WaButton
+            label={<><span className="md:hidden">Chat WA</span><span className="hidden md:inline">{CTA_LABEL}</span></>}
+            className="shrink-0 px-5"
+          />
         </div>
       </div>
     </main>
