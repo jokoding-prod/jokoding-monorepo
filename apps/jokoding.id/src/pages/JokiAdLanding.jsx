@@ -388,18 +388,15 @@ const JokiAdLanding = () => {
         <WaButton className="mt-8" />
       </section>
       {/* pb-32: ruang untuk bar WA yang menempel di bawah layar */}
-      <footer className="bg-gray-900 px-4 pb-40 text-center md:pb-32">
+      <footer className="bg-gray-900 px-4 pb-28 text-center md:pb-24">
         <p className="text-xs text-gray-400">© {new Date().getFullYear()} Jokoding · Semarang</p>
       </footer>
 
       {/* Tombol WA menempel di bawah layar (HP & desktop) */}
       <div id="lp-sticky" className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-800 bg-gray-900/95 px-4 py-3 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl flex-col items-stretch gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
-          <div className="text-center md:text-left">
-            <p className="text-sm font-semibold text-white">Butuh bantuan tugas coding?</p>
-            <p className="text-xs text-gray-400">Konsultasi &amp; cek harga gratis via WhatsApp</p>
-          </div>
-          <WaButton className="w-full md:w-auto" />
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
+          <p className="text-sm font-semibold text-white md:text-base">Butuh bantuan tugas?</p>
+          <WaButton label="Chat WA" className="shrink-0 px-5" />
         </div>
       </div>
     </main>
