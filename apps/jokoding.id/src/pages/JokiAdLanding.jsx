@@ -89,7 +89,7 @@ const SERVICE_ICONS = {
 // Carousel berulang: geser satu kartu tiap `interval` ms. Daftar digandakan; saat sampai salinan
 // kedua, posisi dilompatkan ke awal tanpa animasi. Berhenti saat disorot/difokus, dan diam total
 // bila pengguna memilih kurangi gerakan. `width` = kelas lebar kartu, `card` = lebar yang sama untuk geseran.
-const Carousel = ({ items, renderItem, width, card, interval = 2500, label, arrows = false }) => {
+const Carousel = ({ items, renderItem, width, card, interval = 2500, label, arrows = false, dark = false }) => {
   const [index, setIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
@@ -113,7 +113,7 @@ const Carousel = ({ items, renderItem, width, card, interval = 2500, label, arro
     requestAnimationFrame(() => requestAnimationFrame(() => { setAnimate(true); setIndex(items.length - 1); }));
   };
   // Panah di ruang kosong kiri/kanan (padding), tidak menutupi kartu.
-  const arrowCls = 'absolute top-1/2 flex h-11 w-8 -translate-y-1/2 cursor-pointer items-center justify-center text-gray-700 transition-colors hover:text-gray-900';
+  const arrowCls = 'absolute top-1/2 flex h-11 w-8 -translate-y-1/2 cursor-pointer items-center justify-center transition-colors ' + (dark ? 'text-gray-300 hover:text-white' : 'text-gray-700 hover:text-gray-900');
 
   return (
     <div
@@ -336,12 +336,10 @@ const JokiAdLanding = () => {
 
       {/* PORTOFOLIO */}
       <section id="lp-portofolio" className="bg-gray-900 px-4 py-16">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center text-3xl font-bold text-white">Hasil kerja kami</h2>
-          <div className="-mx-2 mt-8">
-            <Carousel items={PORTFOLIO} renderItem={PortfolioSlide} width="w-full md:w-1/2 lg:w-1/3" card="[--card:100%] md:[--card:50%] lg:[--card:33.3333%]" interval={3000} label="Portofolio" />
-          </div>
-        </div>
+        <h2 className="text-center text-3xl font-bold text-white">Hasil kerja kami</h2>
+        <div className="-mx-1 mt-8 max-w-6xl sm:mx-auto"><div className="-mx-2">
+          <Carousel items={PORTFOLIO} renderItem={PortfolioSlide} width="w-full sm:w-1/2 lg:w-1/3" card="[--card:100%] sm:[--card:50%] lg:[--card:33.3333%]" interval={3000} label="Portofolio" arrows dark />
+        </div></div>
       </section>
 
       {/* TESTIMONI */}
