@@ -2,8 +2,9 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { initMetaPixel, isWhatsAppLink, trackLead, trackPageView } from './metaPixel';
 
-// Dipasang sekali di App: memuat Pixel, mengirim PageView tiap pindah halaman,
-// dan mengirim Lead untuk setiap klik link wa.me (FAQ, footer, "Lewati, langsung chat", isi blog).
+// Dipasang sekali di App: Pixel sudah dimuat di <head> (initMetaPixel hanya cadangan), mengirim PageView tiap
+// pindah halaman, dan mengirim Lead untuk setiap klik link wa.me (tombol /joki, FAQ, footer, "Lewati, langsung chat",
+// isi blog). Ini satu-satunya tempat Lead untuk link wa.me: jangan tambah trackLead di onClick link tersebut.
 // Tombol "Kirim ke WhatsApp" di OrderForm memakai window.open, jadi Lead-nya dikirim di sana.
 const MetaPixelTracker = () => {
   const { pathname } = useLocation();

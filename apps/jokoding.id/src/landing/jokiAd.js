@@ -6,7 +6,7 @@ export const JOKI_AD = {
   path: '/joki',
   title: 'Joki Tugas Coding & IT Mahasiswa - Konsultasi Gratis | Jokoding',
   description: 'Joki tugas coding, website, aplikasi, IoT, machine learning, dan skripsi. Konsultasi gratis via WhatsApp, harga ramah mahasiswa.',
-  waMessage: 'Halo Jokoding, saya lihat iklan dan mau konsultasi joki tugas. Tugasnya tentang: ',
+  waMessage: 'Halo Jokoding, saya lihat iklan dan mau konsultasi project.',
   // Label pendek untuk kartu layanan; ikon dipasang di halaman (JokiAdLanding).
   services: [
     'Website', 'Aplikasi Android', 'IoT & Arduino', 'Machine Learning', 'Computer Vision',
