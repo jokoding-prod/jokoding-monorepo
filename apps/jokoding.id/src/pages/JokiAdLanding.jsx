@@ -1,6 +1,9 @@
 // Landing page iklan (Click-to-WhatsApp) untuk /joki.
-// Halaman fokus: tanpa Navbar/Footer. Setiap CTA membuka Form Order Singkat, lalu form membuka chat WhatsApp.
-// Lead ke Meta Pixel dikirim saat form dikirim (sumber joki_form) atau saat "Lewati, langsung chat" diklik.
+// Halaman fokus: tanpa Navbar/Footer. Setiap tombol WA adalah link wa.me asli: satu klik langsung membuka WhatsApp.
+// Form Order Singkat tetap ada sebagai pilihan kedua lewat link kecil "Isi detail project dulu".
+// Lead (Pixel + Conversions API, event_id sama) dikirim listener global di MetaPixelTracker untuk setiap klik
+// link wa.me, jadi tombol di sini tidak memanggil trackLead sendiri. Form mengirim Lead-nya saat dikirim.
+import { waLink } from '@jokoding/config';
 import { useEffect, useId, useState } from 'react';
 import { useOrderForm } from '../order/OrderFormProvider';
 import {
@@ -32,18 +35,32 @@ import project6 from '../assets/portfolio/project6.webp';
 // Satu label untuk semua tombol WA: semuanya membuka chat yang sama.
 const CTA_LABEL = 'Konsultasi Gratis via WA';
 
+const WA_HREF = waLink(JOKI_AD.waMessage);
+
 // Aksen = emerald, sama dengan tombol di jokoding.id; teks gelap di atasnya (kontras 7:1).
-// Semua CTA membuka Form Order Singkat; tombol "Kirim ke WhatsApp" di form yang membuka chat.
-const WaButton = ({ label = CTA_LABEL, className = '' }) => {
+// Link wa.me biasa (bukan window.open): WhatsApp langsung terbuka, dan listener global mencatat Lead.
+const WaButton = ({ label = CTA_LABEL, className = '' }) => (
+  <a
+    href={WA_HREF}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={`inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 text-base font-bold text-gray-900 transition-colors hover:bg-emerald-400 active:scale-[0.98] motion-reduce:active:scale-100 ${className}`}
+  >
+    <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
+    {label}
+  </a>
+);
+
+// Pilihan kedua: buka Form Order Singkat untuk yang ingin menulis detail project dulu.
+const FormLink = ({ className = '', dark = false }) => {
   const { open } = useOrderForm();
   return (
     <button
       type="button"
       onClick={() => open({ source: 'joki_form', fromAd: true, skipMessage: JOKI_AD.waMessage })}
-      className={`inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 text-base font-bold text-gray-900 transition-colors hover:bg-emerald-400 active:scale-[0.98] motion-reduce:active:scale-100 ${className}`}
+      className={`cursor-pointer text-sm underline underline-offset-4 transition-colors ${dark ? 'text-gray-400 hover:text-white' : 'text-gray-500 hover:text-gray-900'} ${className}`}
     >
-      <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
-      {label}
+      Isi detail project dulu
     </button>
   );
 };
@@ -276,6 +293,7 @@ const JokiAdLanding = () => {
                 Lihat cara order
               </a>
             </div>
+            <div className="mt-3 text-center lg:text-left"><FormLink /></div>
           </div>
 
           {/* Kartu pratinjau chat WhatsApp: memberi gambaran langsung alur konsultasi sebelum klik CTA */}
@@ -394,6 +412,7 @@ const JokiAdLanding = () => {
           ))}
         </ul>
         <WaButton className="mt-8" />
+        <div className="mt-3"><FormLink dark /></div>
       </section>
       <footer className="bg-gray-900 px-4 pb-8 text-center">
         <p className="text-xs text-gray-400">© {new Date().getFullYear()} Jokoding · Semarang</p>
